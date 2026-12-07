@@ -35,7 +35,7 @@
                 <category android:name="android.intent.category.BROWSABLE" />
                 <data
                     android:scheme="https"
-                    android:host="teamspace204.asutoshm359.workers.dev" />
+                    android:host="teamspace204.working-ai.workers.dev" />
             </intent-filter>
         </activity>
 

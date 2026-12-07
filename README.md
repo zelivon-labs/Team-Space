@@ -6,7 +6,7 @@
 
 ### *Zero-Trust Collaborative Platform for Engineering Teams, Agile Workgroups & Student Cohorts*
 
-[![Production Status](https://img.shields.io/badge/Production-Live%20on%20Cloudflare-success?style=for-the-badge&logo=cloudflare&logoColor=white)](https://teamspace204.asutoshm359.workers.dev)
+[![Production Status](https://img.shields.io/badge/Production-Live%20on%20Cloudflare-success?style=for-the-badge&logo=cloudflare&logoColor=white)](https://teamspace204.working-ai.workers.dev)
 [![Security](https://img.shields.io/badge/Security-Zero--Trust%20Edge%20%26%20RLS-7c3aed?style=for-the-badge&logo=shield&logoColor=white)](#-security--zero-trust-architecture)
 [![Android App](https://img.shields.io/badge/Android%20App-Download%20APK-3DDC84?style=for-the-badge&logo=android&logoColor=white)](https://github.com/AsutoshMishra-Engineer/Team-Space/releases/latest)
 [![GitHub Releases](https://img.shields.io/badge/Releases-Latest%20Build-blue?style=for-the-badge&logo=github&logoColor=white)](https://github.com/AsutoshMishra-Engineer/Team-Space/releases)
@@ -16,7 +16,7 @@
 [![Cloudflare Workers](https://img.shields.io/badge/Cloudflare-Workers%20Edge%20API-F38020?style=for-the-badge&logo=cloudflare&logoColor=white)](https://workers.cloudflare.com/)
 [![Grok AI](https://img.shields.io/badge/Grok%20AI-LPU%20Intelligence%20Engine-FF6F00?style=for-the-badge&logo=fastapi&logoColor=white)](https://groq.com/)
 
-**[🌐 Live Production Website](https://teamspace204.asutoshm359.workers.dev)** • **[📱 Download Android App (.apk)](https://github.com/AsutoshMishra-Engineer/Team-Space/releases/latest)** • **[📦 All Releases](https://github.com/AsutoshMishra-Engineer/Team-Space/releases)**
+**[🌐 Live Production Website](https://teamspace204.working-ai.workers.dev)** • **[📱 Download Android App (.apk)](https://github.com/AsutoshMishra-Engineer/Team-Space/releases/latest)** • **[📦 All Releases](https://github.com/AsutoshMishra-Engineer/Team-Space/releases)**
 
 </div>
 
@@ -34,7 +34,7 @@ Deployed globally on the **Cloudflare Workers Edge Network**, backed by **Supaba
 
 | Platform | Access Link | Description |
 | :--- | :--- | :--- |
-| **Production Web App** | [teamspace204.asutoshm359.workers.dev](https://teamspace204.asutoshm359.workers.dev) | Globally accelerated PWA on Cloudflare Workers with CSP & HSTS headers |
+| **Production Web App** | [teamspace204.working-ai.workers.dev](https://teamspace204.working-ai.workers.dev) | Globally accelerated PWA on Cloudflare Workers with CSP & HSTS headers |
 | **Android APK (Latest)** | [Download Latest APK](https://github.com/AsutoshMishra-Engineer/Team-Space/releases/latest) | Hardened Kotlin WebView + FCM push notifications & native file picker |
 | **GitHub Releases** | [Releases & Changelogs](https://github.com/AsutoshMishra-Engineer/Team-Space/releases) | Full build history, release assets, and version summaries |
 | **GitHub Source Code** | [GitHub Repository](https://github.com/AsutoshMishra-Engineer/Team-Space) | Complete source code for React SPA, Cloudflare Worker, SQL & Android |
@@ -125,7 +125,7 @@ TeamSpace is designed around defense-in-depth across every tier:
   * Push subscription RPCs (`get_team_push_subscriptions`, `save_push_subscription`) revoke `anon` access and enforce team membership.
   * Atomic RPCs (`create_team_with_leader`, `transfer_team_leadership`, `transition_task_status`) prevent partial-failure states and status spoofing.
 * **Browser & XSS Protections:** Enforces `Content-Security-Policy` (no inline `<script>` tags), `Strict-Transport-Security`, `X-Frame-Options: DENY`, `X-Content-Type-Options: nosniff`, strict origin CORS, `getSafeExternalUrl()` (`http:`/`https:` allowlist on links/avatars), and same-origin Service Worker navigation.
-* **Hardened Android APK:** Enforces exact `https` + host matching (`teamspace204.asutoshm359.workers.dev`) across WebView navigation, Intent extras, and FCM notification payloads; disables `allowFileAccess`, `allowContentAccess`, and `android:allowBackup`; quotes injected JS with `JSONObject.quote()`; strips raw token logs; and supports R8-minified, release-signed CI builds (`v1.0.2`).
+* **Hardened Android APK:** Enforces exact `https` + host matching (`teamspace204.working-ai.workers.dev`) across WebView navigation, Intent extras, and FCM notification payloads; disables `allowFileAccess`, `allowContentAccess`, and `android:allowBackup`; quotes injected JS with `JSONObject.quote()`; strips raw token logs; and supports R8-minified, release-signed CI builds (`v1.0.2`).
 
 ---
 

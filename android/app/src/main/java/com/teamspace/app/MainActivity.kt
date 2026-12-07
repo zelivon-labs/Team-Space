@@ -28,7 +28,7 @@ class MainActivity : AppCompatActivity() {
 
     companion object {
         private const val TAG = "TeamSpaceMain"
-        const val ALLOWED_HOST = "teamspace204.asutoshm359.workers.dev"
+        const val ALLOWED_HOST = "teamspace204.working-ai.workers.dev"
         const val BASE_URL = "https://$ALLOWED_HOST"
 
         fun isTrustedAppUrl(rawUrl: String?): Boolean {

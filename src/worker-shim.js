@@ -61,7 +61,7 @@ function checkWorkRelevance(text) {
 }
 
 const PRODUCTION_ORIGINS = [
-  'https://teamspace204.asutoshm359.workers.dev'
+  'https://teamspace204.working-ai.workers.dev'
 ];
 
 function getAllowedCorsOrigin(request, env) {
