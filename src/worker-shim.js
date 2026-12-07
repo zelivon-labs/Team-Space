@@ -30,7 +30,7 @@ CRITICAL OPERATIONAL RULES:
    - Refer to yourself only as "AI Assistant" or "TeamSpace AI". Never mention any third-party model, vendor, or corporate name in your output.
    - Professional work only: Software engineering, database design, PostgreSQL/Supabase, API integrations, agile sprint workflows, technical documentation, and workplace productivity.
    - If a query is purely casual, personal, or entertainment-focused, politely decline:
-     "🛡️ **Work-Only Protocol Enforced:** TeamSpace AI is dedicated to engineering, database architecture, team deliverables, and workplace productivity. Please submit a work- or code-related query."`;
+     "**Work-Only Protocol Enforced:** TeamSpace AI is dedicated to engineering, database architecture, team deliverables, and workplace productivity. Please submit a work- or code-related query."`;
 
 const NON_WORK_PATTERNS = [
   /\b(who is your (favorite|favourite) (actor|actress|singer|movie|hero|song))\b/,
@@ -404,7 +404,7 @@ export default {
         const relevance = checkWorkRelevance(lastUserMsg.content);
         if (!relevance.isWork) {
           return jsonResponse({
-            content: '🛡️ **Work-Only Protocol Enforced:** TeamSpace AI is dedicated to engineering, database architecture, team deliverables, and workplace productivity. Please submit a work- or code-related query.',
+            content: '**Work-Only Protocol Enforced:** TeamSpace AI is dedicated to engineering, database architecture, team deliverables, and workplace productivity. Please submit a work- or code-related query.',
             model: 'guardrail'
           }, 200, corsHeaders);
         }
@@ -558,7 +558,7 @@ export default {
 
         const safeUrl = sanitizeTargetUrl(target_url, url.origin);
         const fullSafeUrl = url.origin + safeUrl;
-        const cleanTitle = String(title || '📢 TeamSpace Alert').slice(0, 120);
+        const cleanTitle = String(title || 'TeamSpace Alert').slice(0, 120);
         const cleanBody = String(message || 'New team update').slice(0, 500);
 
         const webPayload = JSON.stringify({
@@ -680,7 +680,7 @@ export default {
         }
 
         const payload = JSON.stringify({
-          title: String(title || '🔔 TeamSpace Android Push Test').slice(0, 120),
+          title: String(title || 'TeamSpace Android Push Test').slice(0, 120),
           body: String(message || 'If you see this, real background Android Web Push is 100% active on your phone!').slice(0, 500),
           icon: '/logo.png',
           badge: '/logo.png',

@@ -125,7 +125,7 @@ export default function LoginPage() {
     return (
       <div className="auth-container">
         <div className="auth-card">
-          <h2 className="auth-title text-success">✅ Login Successful!</h2>
+          <h2 className="auth-title text-success">Login Successful!</h2>
 
           <div className="user-id-display">
             <div className="user-id-label">Your User ID is:</div>
@@ -133,7 +133,7 @@ export default function LoginPage() {
           </div>
 
           <div className="alert alert-warning mb-3">
-            ⚠️ SAVE THIS ID! Next time, use this ID + your password to log in.
+            SAVE THIS ID: Next time, use this ID and your password to log in.
           </div>
 
           <button
@@ -175,7 +175,7 @@ export default function LoginPage() {
             <p className="auth-subtitle">
               {loginMode === 'userid'
                 ? 'Enter your User ID and password'
-                : '🆕 First time? Use your email to find your User ID'}
+                : 'First time? Use your email to find your User ID'}
             </p>
 
             {error && <div className="alert alert-error">{error}</div>}

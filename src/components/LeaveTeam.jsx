@@ -72,7 +72,7 @@ export default function LeaveTeam({ teamId, isLeader, members }) {
 
   const handleDeleteTeam = async () => {
     const confirmation = window.confirm(
-      '🚨 CRITICAL ACTION:\nAre you sure you want to DELETE this entire team workspace?\n\nAll shared files, real-time chats, announcements, and member access will be permanently deleted. This cannot be undone.'
+      'CRITICAL ACTION:\nAre you sure you want to DELETE this entire team workspace?\n\nAll shared files, real-time chats, announcements, and member access will be permanently deleted. This cannot be undone.'
     );
     if (!confirmation) return;
 
@@ -108,7 +108,6 @@ export default function LeaveTeam({ teamId, isLeader, members }) {
     <div className="pro-admin-governance">
       <div className="pro-admin-banner">
         <div className="pro-admin-badge-row">
-          <span className="pro-admin-shield">🛡️</span>
           <span className="pro-admin-pill">
             {isLeader ? 'Leader Governance & Controls' : 'Membership Settings'}
           </span>
@@ -136,7 +135,7 @@ export default function LeaveTeam({ teamId, isLeader, members }) {
             disabled={processing}
             className="pro-btn-danger"
           >
-            {processing ? 'Leaving...' : '🚪 Leave Workspace'}
+            {processing ? 'Leaving...' : 'Leave Workspace'}
           </button>
         </div>
       ) : (
@@ -144,7 +143,6 @@ export default function LeaveTeam({ teamId, isLeader, members }) {
           {/* Transfer Leadership Card */}
           <div className="pro-admin-box">
             <div className="pro-admin-box-header">
-              <span className="pro-box-icon">👑</span>
               <div>
                 <h4>Transfer Workspace Leadership</h4>
                 <p>Appoint an active teammate as the new team leader.</p>
@@ -177,7 +175,7 @@ export default function LeaveTeam({ teamId, isLeader, members }) {
               </div>
             ) : (
               <div className="pro-admin-note">
-                ℹ️ There are no other members in this team yet. Invite members to enable leadership delegation.
+                There are no other members in this team yet. Invite members to enable leadership delegation.
               </div>
             )}
           </div>
@@ -185,7 +183,6 @@ export default function LeaveTeam({ teamId, isLeader, members }) {
           {/* Delete Team Card */}
           <div className="pro-admin-box pro-admin-danger-box">
             <div className="pro-admin-box-header">
-              <span className="pro-box-icon">🚨</span>
               <div>
                 <h4>Permanent Workspace Deletion</h4>
                 <p>Irreversibly delete this team, chat logs, files, and memberships.</p>
@@ -194,14 +191,14 @@ export default function LeaveTeam({ teamId, isLeader, members }) {
 
             <div className="pro-admin-box-body">
               <div className="pro-danger-notice">
-                ⚠️ Once deleted, all team records and stored documents will be erased immediately.
+                Once deleted, all team records and stored documents will be erased immediately.
               </div>
               <button
                 onClick={handleDeleteTeam}
                 disabled={processing}
                 className="pro-btn-danger mt-2"
               >
-                {processing ? 'Deleting Workspace...' : '🗑️ Delete Entire Team Workspace'}
+                {processing ? 'Deleting Workspace...' : 'Delete Entire Team Workspace'}
               </button>
             </div>
           </div>

@@ -9,7 +9,7 @@ export default function AIStudioPage() {
   const [messages, setMessages] = useState([
     {
       role: 'assistant',
-      content: `### ⚡ AI Assistant\nWelcome to your team's technical assistant. Ask questions, request code reviews, or design system architectures. Answers are direct, concise, and focused strictly on what you need.`,
+      content: `### AI Assistant\nWelcome to your team's technical assistant. Ask questions, request code reviews, or design system architectures. Answers are direct, concise, and focused strictly on what you need.`,
       time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
     }
   ]);
@@ -144,7 +144,7 @@ export default function AIStudioPage() {
         },
         {
           role: 'assistant',
-          content: `🛡️ **Work-Only Protocol Enforced:**\n\nTeam-Space AI Studio is strictly configured for **engineering, code development, database architecture, and agile team management**.\n\nPersonal, entertainment, or casual discussions are restricted. **Please return to your task and focus on work deliverables.**`,
+          content: `**Work-Only Protocol Enforced:**\n\nTeam-Space AI Studio is strictly configured for **engineering, code development, database architecture, and agile team management**.\n\nPersonal, entertainment, or casual discussions are restricted. **Please return to your task and focus on work deliverables.**`,
           time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
         }
       ]);
@@ -174,7 +174,7 @@ export default function AIStudioPage() {
         }
       ]);
     } catch (err) {
-      setError(`⚠️ AI Gateway Error: ${err.message}`);
+      setError(`AI Gateway Error: ${err.message}`);
       setMessages(prev => prev.slice(0, -1));
       setInput(text);
     } finally {
@@ -199,7 +199,7 @@ export default function AIStudioPage() {
     setMessages([
       {
         role: 'assistant',
-        content: `### ⚡ AI Assistant\nWelcome to your team's technical assistant. Ask questions, request code reviews, or design system architectures. Answers are direct, concise, and focused strictly on what you need.`,
+        content: `### AI Assistant\nWelcome to your team's technical assistant. Ask questions, request code reviews, or design system architectures. Answers are direct, concise, and focused strictly on what you need.`,
         time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
       }
     ]);
@@ -207,7 +207,7 @@ export default function AIStudioPage() {
 
   const exportMarkdown = () => {
     const transcript = messages
-      .map(m => `### ${m.role === 'user' ? '👤 Engineer' : '⚡ TeamSpace AI Engine'} (${m.time})\n\n${m.content}\n\n---`)
+      .map(m => `### ${m.role === 'user' ? 'Engineer' : 'TeamSpace AI Engine'} (${m.time})\n\n${m.content}\n\n---`)
       .join('\n\n');
     const blob = new Blob([transcript], { type: 'text/markdown;charset=utf-8' });
     const url = URL.createObjectURL(blob);
@@ -392,7 +392,7 @@ export default function AIStudioPage() {
               return (
                 <div key={i} id={`ai-msg-${i}`} className={`ai-studio-msg-row ${isUser ? 'user' : 'bot'}`}>
                   <div className="ai-studio-avatar">
-                    {isUser ? '👤' : <SparklesIcon size={16} />}
+                    {isUser ? <span style={{ fontSize: '0.7rem', fontWeight: 700 }}>You</span> : <SparklesIcon size={16} />}
                   </div>
                   <div className="ai-studio-msg-body">
                     <div className="ai-studio-msg-head">
@@ -419,7 +419,7 @@ export default function AIStudioPage() {
 
             {loading && (
               <div className="ai-studio-msg-row bot">
-                <div className="ai-studio-avatar">⚡</div>
+                <div className="ai-studio-avatar"><SparklesIcon size={16} /></div>
                 <div className="ai-studio-msg-body">
                   <div className="ai-studio-msg-head">
                     <strong>AI Assistant</strong>
@@ -451,7 +451,7 @@ export default function AIStudioPage() {
                   className="ai-studio-floating-btn"
                   title="Scroll to top of chat"
                 >
-                  ⬆️ Top
+                  Top
                 </button>
               )}
               {lastAssistantMsgIndexRef.current !== null && (
@@ -461,7 +461,7 @@ export default function AIStudioPage() {
                   className="ai-studio-floating-btn"
                   title="Jump to beginning of latest answer"
                 >
-                  🎯 Top of Output
+                  Top of Output
                 </button>
               )}
               {!isAtBottom && (
@@ -471,7 +471,7 @@ export default function AIStudioPage() {
                   className="ai-studio-floating-btn"
                   title="Jump to bottom of chat"
                 >
-                  ⬇️ Bottom
+                  Bottom
                 </button>
               )}
             </div>
@@ -491,7 +491,7 @@ export default function AIStudioPage() {
             />
             <div className="ai-studio-input-actions">
               <span className="ai-studio-tip">
-                🔒 Strict Work-Only Guardrail Active · Zero-Token Client Filter
+                Strict Work-Only Guardrail Active · Zero-Token Client Filter
               </span>
               <button
                 type="button"

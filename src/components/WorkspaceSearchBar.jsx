@@ -58,14 +58,14 @@ export default function WorkspaceSearchBar({ searchQuery, setSearchQuery, onOpen
           <span>+</span> Create Team
         </Link>
         <Link to="/workspace/join" className="quick-action-pill" title="Join team by invite code">
-          <span>🔑</span> Join Team
+          Join Team
         </Link>
         <Link to="/workspace/ai" className="quick-action-pill" title="Open TeamSpace AI Work Studio">
-          <span>⚡</span> AI Studio
+          AI Studio
         </Link>
         {onOpenSettings && (
           <button type="button" onClick={onOpenSettings} className="quick-action-pill" title="Open Workspace Preferences">
-            <span>⚙️</span> Preferences
+            Preferences
           </button>
         )}
       </div>

@@ -104,7 +104,7 @@ export default function AuthCallbackPage() {
           </>
         ) : (
           <>
-            <h2 className="auth-title text-success">✅ Email Verified!</h2>
+            <h2 className="auth-title text-success">Email Verified!</h2>
 
             <div className="user-id-display">
               <div className="user-id-label">Your permanent User ID:</div>
@@ -112,7 +112,7 @@ export default function AuthCallbackPage() {
             </div>
 
             <div className="alert alert-warning mb-3">
-              ⚠️ SAVE THIS ID! You need it to log in. Write it down or take a screenshot.
+              SAVE THIS ID: You need it to log in. Write it down or take a screenshot.
             </div>
 
             <button

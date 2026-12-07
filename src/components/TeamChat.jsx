@@ -124,7 +124,7 @@ export default function TeamChat({ teamId, teamName, isLeader }) {
         const teamTag = teamName ? ` • ${teamName}` : '';
         dispatchPushNotification({
           teamId,
-          title: `💬 ${senderName}${teamTag}`,
+          title: `${senderName}${teamTag}`,
           message: content,
           url: window.location.origin + '/#/workspace',
           tag: 'team-chat'

@@ -40,7 +40,7 @@ class ErrorBoundary extends React.Component {
           padding: '2rem',
           textAlign: 'center'
         }}>
-          <h2 style={{ color: '#f87171', marginBottom: '0.5rem' }}>⚠️ App Encountered an Issue</h2>
+          <h2 style={{ color: '#f87171', marginBottom: '0.5rem' }}>App Encountered an Issue</h2>
           <p style={{ color: '#9090b8', maxWidth: '480px', marginBottom: '1.5rem', fontSize: '0.9rem' }}>
             {this.state.error?.message || 'Something went wrong while rendering.'}
           </p>
@@ -52,7 +52,7 @@ class ErrorBoundary extends React.Component {
               }}
               className="btn btn-primary"
             >
-              🔄 Reload & Reconnect
+              Reload & Reconnect
             </button>
             <button
               onClick={() => {

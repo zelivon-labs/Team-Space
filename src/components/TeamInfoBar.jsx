@@ -83,8 +83,8 @@ export default function TeamInfoBar({ team, members, isLeader, currentUser, onMe
                   className={`pro-roster-chip ${isLead ? 'chip-leader' : isPend ? 'chip-pending' : ''}`}
                   title={`${displayName} • ID: ${userId} (${assignedRole})`}
                 >
-                  <span className="pro-chip-avatar">
-                    {isLead ? '👑' : isPend ? '⏳' : '👤'}
+                  <span className="pro-chip-avatar" style={{ fontWeight: 700 }}>
+                    {(displayName || 'M').charAt(0).toUpperCase()}
                   </span>
                   <span className="pro-chip-id">{displayName}</span>
                   <span className="pro-chip-role">

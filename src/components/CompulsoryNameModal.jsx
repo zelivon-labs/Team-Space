@@ -175,13 +175,12 @@ export default function CompulsoryNameModal() {
         {/* Live WhatsApp / Instagram Push Notification Preview */}
         <div className="compulsory-notif-preview-wrapper">
           <div className="compulsory-notif-preview-label">
-            <span>📱 Live Teammate Notification Preview</span>
+            <span>Live Teammate Notification Preview</span>
             <span className="compulsory-notif-preview-tag">WhatsApp &amp; Android Style</span>
           </div>
           <div className="compulsory-notif-bubble">
             <div className="compulsory-notif-top">
               <div className="compulsory-notif-app-tag">
-                <span className="compulsory-notif-icon">📢</span>
                 <strong>{fullName.trim() || 'Your Name'}</strong>
                 <span className="compulsory-notif-team">• TeamSpace</span>
               </div>
@@ -195,7 +194,6 @@ export default function CompulsoryNameModal() {
 
         {error && (
           <div className="compulsory-alert-error" role="alert">
-            <span>⚠️</span>
             <div>{error}</div>
           </div>
         )}
@@ -206,7 +204,6 @@ export default function CompulsoryNameModal() {
               Full Name / Display Name <span className="compulsory-required">*</span>
             </label>
             <div className="compulsory-input-box">
-              <span className="compulsory-input-icon">👤</span>
               <input
                 id="compulsory-fullname-input"
                 type="text"
@@ -244,7 +241,7 @@ export default function CompulsoryNameModal() {
                 </>
               ) : (
                 <>
-                  Save &amp; Continue to Workspace 🚀
+                  Save &amp; Continue to Workspace
                 </>
               )}
             </button>

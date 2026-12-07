@@ -77,7 +77,6 @@ export default function RegisterPage() {
     return (
       <div className="auth-container">
         <div className="auth-card">
-          <div className="auth-success-icon">✅</div>
           <h2 className="auth-title">Almost Done!</h2>
           <div className="alert alert-success mb-2">
             Verification email sent to <strong>{email}</strong>
@@ -152,7 +151,7 @@ export default function RegisterPage() {
             className="btn btn-primary btn-full"
             style={{ padding: '12px', fontSize: '0.95rem', marginTop: '0.5rem' }}
           >
-            {isSubmitting ? 'Creating Account...' : '🚀 Create Account'}
+            {isSubmitting ? 'Creating Account...' : 'Create Account'}
           </button>
         </form>
 

@@ -135,7 +135,7 @@ export default function CreateTeamPage() {
     return (
       <div className="auth-container">
         <div className="success-card">
-          <h2>✅ Team Created!</h2>
+          <h2>Team Created!</h2>
           <p className="text-muted mb-2">Share this code with your invited members:</p>
           <div className="team-code-display">
             <div className="team-code-value">{createdTeam.team_code}</div>
@@ -147,7 +147,7 @@ export default function CreateTeamPage() {
                 navigator.clipboard.writeText(createdTeam.team_code);
               }}
             >
-              📋 Copy Code
+              Copy Code
             </button>
             <button
               className="btn btn-primary"

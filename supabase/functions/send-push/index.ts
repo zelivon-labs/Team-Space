@@ -93,7 +93,7 @@ serve(async (req) => {
 
     const safeUrl = typeof url === "string" && url.startsWith("/") ? url : "/";
     const payload = JSON.stringify({
-      title: String(title || "📢 TeamSpace Announcement").slice(0, 120),
+      title: String(title || "TeamSpace Announcement").slice(0, 120),
       body: String(message).slice(0, 500),
       icon: "/logo.png",
       badge: "/logo.png",

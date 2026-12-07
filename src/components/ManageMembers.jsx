@@ -52,7 +52,7 @@ export default function ManageMembers({ teamId, members, onClose, onMembersChang
 
       setEditingUserId(null);
       setEditingRoleValue('');
-      setSuccess(`✅ Role saved as "${cleanRole || 'Member'}"!`);
+      setSuccess(`Role saved as "${cleanRole || 'Member'}"!`);
       setTimeout(() => setSuccess(''), 3000);
       onMembersChange();
     } catch (err) {
@@ -131,7 +131,7 @@ export default function ManageMembers({ teamId, members, onClose, onMembersChang
         localStorage.setItem(`team_member_roles_${teamId}`, JSON.stringify(currentLocal));
       }
 
-      setSuccess(`✅ Successfully invited User ID "${cleanId}"${roleTitle ? ` with role "${roleTitle}"` : ''}!`);
+      setSuccess(`Successfully invited User ID "${cleanId}"${roleTitle ? ` with role "${roleTitle}"` : ''}!`);
       setInviteId('');
       setInviteRole('');
       onMembersChange();
@@ -167,7 +167,6 @@ export default function ManageMembers({ teamId, members, onClose, onMembersChang
         {/* Header */}
         <div className="pro-manage-topbar">
           <div className="pro-manage-title-box">
-            <span className="pro-manage-icon">👥</span>
             <div>
               <h3>Team Members & Roles</h3>
               <p>Add teammates by their User ID, assign specific roles, and manage team permissions.</p>
@@ -217,7 +216,7 @@ export default function ManageMembers({ teamId, members, onClose, onMembersChang
                 className="pro-btn-invite"
                 style={{ flexShrink: 0 }}
               >
-                {inviting ? 'Inviting...' : 'Send Invitation ✉️'}
+                {inviting ? 'Inviting...' : 'Send Invitation'}
               </button>
             </form>
 
@@ -245,8 +244,8 @@ export default function ManageMembers({ teamId, members, onClose, onMembersChang
                 return (
                   <div key={m.id} className="pro-member-row">
                     <div className="pro-member-avatar-box">
-                      <span className="pro-avatar-symbol">
-                        {isLead ? '👑' : isPending ? '⏳' : '👤'}
+                      <span className="pro-avatar-symbol" style={{ fontSize: '0.8rem', fontWeight: 700 }}>
+                        {(displayName || 'M').charAt(0).toUpperCase()}
                       </span>
                     </div>
 
@@ -317,7 +316,7 @@ export default function ManageMembers({ teamId, members, onClose, onMembersChang
                         }}
                         title="Set or update member role"
                       >
-                        ✏️ Edit Role
+                        Edit Role
                       </button>
 
                       {!isLead ? (

@@ -68,7 +68,7 @@ export async function getOrRegisterPushSubscription() {
           }
         }
         if (!matches) {
-          console.log('🔄 Refreshing outdated Web Push subscription key...');
+          console.log('Refreshing outdated Web Push subscription key...');
           await sub.unsubscribe();
           sub = null;
         }
@@ -257,8 +257,8 @@ export async function sendTestPushToDevice() {
     },
     body: JSON.stringify({
       subscription: sub.toJSON(),
-      title: '📢 TeamSpace Android Push Test',
-      message: '🚀 Real Web Push delivered through Google FCM to your Android notification tray!'
+      title: 'TeamSpace Android Push Test',
+      message: 'Real Web Push delivered through Google FCM to your Android notification tray!'
     })
   });
 

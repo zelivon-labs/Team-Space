@@ -31,12 +31,12 @@ export default function NetworkStatus() {
       {isOnline ? (
         <>
           <span className="network-dot network-dot-green" />
-          ✅ Back online! Page will refresh shortly...
+          Back online. Page will refresh shortly...
         </>
       ) : (
         <>
           <span className="network-dot network-dot-red" />
-          ⚠️ No internet connection. Waiting to reconnect...
+          No internet connection. Waiting to reconnect...
           <span className="network-spinner" />
         </>
       )}

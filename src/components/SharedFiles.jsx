@@ -39,14 +39,14 @@ export default function SharedFiles({ teamId, isLeader }) {
 
   const getFileIcon = (category) => {
     switch (category) {
-      case 'image': return '🖼️';
-      case 'pdf': return '📕';
-      case 'document': return '📝';
-      case 'archive': return '🗜️';
-      case 'video': return '🎬';
-      case 'audio': return '🎵';
-      case 'code': return '💻';
-      default: return '📄';
+      case 'image': return 'IMG';
+      case 'pdf': return 'PDF';
+      case 'document': return 'DOC';
+      case 'archive': return 'ZIP';
+      case 'video': return 'VID';
+      case 'audio': return 'AUD';
+      case 'code': return 'CODE';
+      default: return 'FILE';
     }
   };
 
@@ -298,7 +298,6 @@ export default function SharedFiles({ teamId, isLeader }) {
       {/* Top Header Card */}
       <div className="pro-files-header">
         <div className="pro-files-title-group">
-          <div className="pro-files-icon-box">📂</div>
           <div>
             <h2 className="pro-files-title">Shared Team Drive</h2>
             <p className="pro-files-subtitle">
@@ -326,7 +325,7 @@ export default function SharedFiles({ teamId, isLeader }) {
               </>
             ) : (
               <>
-                <span>☁️</span> Upload File
+                Upload File
               </>
             )}
           </button>
@@ -352,7 +351,6 @@ export default function SharedFiles({ teamId, isLeader }) {
       {/* Search and Filters Bar */}
       <div className="pro-files-toolbar">
         <div className="pro-search-box">
-          <span className="pro-search-icon">🔍</span>
           <input
             type="text"
             placeholder="Search files by name..."
@@ -431,7 +429,7 @@ export default function SharedFiles({ teamId, isLeader }) {
                       title="Click to preview image"
                     >
                       <img src={file.file_url} alt={file.file_name} className="pro-file-thumb-img" loading="lazy" />
-                      <span className="pro-file-thumb-badge">👁️ Preview</span>
+                      <span className="pro-file-thumb-badge">Preview</span>
                     </div>
                   ) : (
                     <div
@@ -463,7 +461,7 @@ export default function SharedFiles({ teamId, isLeader }) {
                     <span>{uploadDate}</span>
                   </div>
                   <div className="pro-file-uploader">
-                    👤 <strong>{uploaderName}</strong>
+                    Uploaded by <strong>{uploaderName}</strong>
                   </div>
                 </div>
 
@@ -473,7 +471,7 @@ export default function SharedFiles({ teamId, isLeader }) {
                     className="pro-btn-preview"
                     title="Preview file"
                   >
-                    👁️ Preview
+                    Preview
                   </button>
 
                   <button
@@ -529,7 +527,7 @@ export default function SharedFiles({ teamId, isLeader }) {
                     style={{ fontSize: '0.78rem', padding: '6px 12px', whiteSpace: 'nowrap' }}
                     title="Open file directly in new tab"
                   >
-                    ↗️ Open in Tab
+                    Open in Tab
                   </a>
                 )}
                 <button
@@ -538,7 +536,7 @@ export default function SharedFiles({ teamId, isLeader }) {
                   className="wa-preview-action-btn"
                   title="Download File"
                 >
-                  {downloadingId === previewFile.id ? '⏳ Downloading...' : '⬇️ Download'}
+                  {downloadingId === previewFile.id ? 'Downloading...' : 'Download'}
                 </button>
                 <button
                   onClick={closePreview}
@@ -571,7 +569,7 @@ export default function SharedFiles({ teamId, isLeader }) {
                 </div>
               ) : previewFile.category === 'audio' ? (
                 <div className="wa-preview-audio-card">
-                  <span style={{ fontSize: '3.8rem', display: 'block', marginBottom: '1rem' }}>🎵</span>
+                  <span style={{ fontSize: '0.85rem', fontWeight: 700, letterSpacing: '1px', color: 'var(--accent)', display: 'block', marginBottom: '0.5rem' }}>AUDIO</span>
                   <h4 style={{ color: '#fff', marginBottom: '0.5rem', fontSize: '1.05rem' }}>{previewFile.file_name}</h4>
                   <p style={{ color: '#94a3b8', fontSize: '0.8rem', marginBottom: '1.25rem' }}>Audio playback preview</p>
                   <audio src={previewFile.resolvedUrl} controls autoPlay style={{ width: '100%' }} />
@@ -588,7 +586,7 @@ export default function SharedFiles({ teamId, isLeader }) {
                       className="btn btn-secondary btn-small"
                       style={{ padding: '2px 8px', fontSize: '0.72rem' }}
                     >
-                      📋 Copy All
+                      Copy All
                     </button>
                   </div>
                   <pre className="wa-preview-code-content">{previewFile.textContent}</pre>
@@ -596,7 +594,7 @@ export default function SharedFiles({ teamId, isLeader }) {
               ) : previewFile.category === 'pdf' ? (
                 <div className="wa-preview-pdf-wrapper">
                   <div className="wa-pdf-preview-header">
-                    <span className="wa-pdf-tag">📕 Private PDF Viewer</span>
+                    <span className="wa-pdf-tag">Private PDF Viewer</span>
                     <span className="wa-pdf-note">Rendered locally — never sent to third-party viewers</span>
                     <button
                       type="button"
@@ -604,7 +602,7 @@ export default function SharedFiles({ teamId, isLeader }) {
                       className="btn btn-secondary btn-small"
                       style={{ fontSize: '0.74rem', padding: '3px 10px' }}
                     >
-                      ⬇️ Download PDF
+                      Download PDF
                     </button>
                   </div>
                   <iframe
@@ -615,7 +613,7 @@ export default function SharedFiles({ teamId, isLeader }) {
                 </div>
               ) : (
                 <div className="wa-preview-generic">
-                  <span style={{ fontSize: '3.8rem' }}>{getFileIcon(previewFile.category)}</span>
+                  <span style={{ fontSize: '1.1rem', fontWeight: 700, letterSpacing: '1px', color: 'var(--accent)', padding: '6px 14px', borderRadius: '8px', background: 'rgba(255,255,255,0.06)' }}>{getFileIcon(previewFile.category)}</span>
                   <h3>{previewFile.file_name}</h3>
                   <p>{formatSize(previewFile.file_size)} · This file format cannot be displayed directly in the browser viewport. Click below to inspect or download it to your device.</p>
                   <button
@@ -624,7 +622,7 @@ export default function SharedFiles({ teamId, isLeader }) {
                     className="btn btn-primary"
                     style={{ marginTop: '1.25rem', padding: '8px 20px', fontWeight: 700 }}
                   >
-                    {downloadingId === previewFile.id ? '⏳ Downloading...' : '⬇️ Download File'}
+                    {downloadingId === previewFile.id ? 'Downloading...' : 'Download File'}
                   </button>
                 </div>
               )}

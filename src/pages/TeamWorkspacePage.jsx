@@ -72,7 +72,6 @@ export default function TeamWorkspacePage() {
       {/* Personal quote — only YOU see this, teammates never see it */}
       {profile?.personal_quote && (
         <div className="personal-quote">
-          <span className="quote-icon">💭</span>
           <em>"{profile.personal_quote}"</em>
         </div>
       )}

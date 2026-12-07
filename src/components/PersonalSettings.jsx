@@ -267,7 +267,6 @@ export default function PersonalSettings({ onClose }) {
                 <div className="pro-quote-preview-box">
                   <span className="pro-preview-label">Live Dashboard Preview:</span>
                   <div className="personal-quote mt-1" style={{ margin: 0 }}>
-                    <span className="quote-icon">💭</span>
                     <em>"{quote || 'Your personal quote will appear right here...'}"</em>
                   </div>
                 </div>
@@ -286,7 +285,7 @@ export default function PersonalSettings({ onClose }) {
                 </div>
 
                 {nameError && <div className="alert alert-error mb-2">{nameError}</div>}
-                {nameSaved && <div className="alert alert-success mb-2">✅ Display name updated successfully!</div>}
+                {nameSaved && <div className="alert alert-success mb-2">Display name updated successfully!</div>}
 
                 <form onSubmit={handleUpdateName} style={{ marginBottom: '1.5rem' }}>
                   <label style={{ display: 'block', fontSize: '0.85rem', fontWeight: 600, color: '#cbd5e1', marginBottom: '0.4rem' }}>
@@ -365,7 +364,7 @@ export default function PersonalSettings({ onClose }) {
             disabled={saving}
             className="pro-btn-save-settings"
           >
-            {saving ? 'Applying Settings...' : saved ? '✅ Preferences Applied!' : 'Save & Apply Preferences'}
+            {saving ? 'Applying Settings...' : saved ? 'Preferences Applied!' : 'Save & Apply Preferences'}
           </button>
         </div>
       </div>

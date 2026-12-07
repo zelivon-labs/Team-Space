@@ -95,13 +95,13 @@ export default function Announcements({ teamId, teamName, isLeader, members = []
       'Team Member';
 
     const deadlineText = announcementData.deadline
-      ? `\n⏰ Deadline: ${new Date(announcementData.deadline).toLocaleDateString()}`
+      ? `\nDeadline: ${new Date(announcementData.deadline).toLocaleDateString()}`
       : '';
 
     const teamTag = teamName ? ` • ${teamName}` : '';
 
     setInAppBanner({
-      title: `📢 ${author}${teamTag}`,
+      title: `${author}${teamTag}`,
       body: announcementData.message,
       deadline: announcementData.deadline
     });
@@ -114,7 +114,7 @@ export default function Announcements({ teamId, teamName, isLeader, members = []
     if (!notificationsEnabled) return;
     if (typeof window !== 'undefined' && window.Notification?.permission && window.Notification.permission !== 'granted') return;
 
-    const title = `📢 ${author}${teamTag}`;
+    const title = `${author}${teamTag}`;
     const iconUrl = window.location.origin + '/logo.png';
     const options = {
       body: `${announcementData.message}${deadlineText}`,
@@ -169,7 +169,7 @@ export default function Announcements({ teamId, teamName, isLeader, members = []
     if (isNativeApp) {
       setDiagnosticResult({
         success: true,
-        title: '📱 Native Android Notifications Active',
+        title: 'Native Android Notifications Active',
         message: 'TeamSpace Native App is active with High-Priority Push Alerts.\n\nAll real-time announcements, heads-up sound & vibration are delivered directly to your notification tray!'
       });
       return;
@@ -192,8 +192,8 @@ export default function Announcements({ teamId, teamName, isLeader, members = []
       if (perm !== 'granted') {
         setDiagnosticResult({
           success: false,
-          title: '⚠️ Notifications Blocked in Chrome',
-          message: 'Chrome blocked notifications for this site.\n\n👉 To fix:\n1. Tap the lock/tune icon (🔒) in Chrome address bar.\n2. Tap "Permissions" -> "Notifications" -> select "Allow".\n3. Tap "🧪 Test Alert" again.'
+          title: 'Notifications Blocked in Chrome',
+          message: 'Chrome blocked notifications for this site.\n\nTo fix:\n1. Tap the lock/tune icon in Chrome address bar.\n2. Tap "Permissions" -> "Notifications" -> select "Allow".\n3. Tap "Test Alert" again.'
         });
         return;
       }
@@ -206,7 +206,7 @@ export default function Announcements({ teamId, teamName, isLeader, members = []
       triggerBrowserNotification({
         id: 'test-welcome',
         profiles: { user_id: 'System' },
-        message: '🔔 Notifications are active! You will receive live alerts for all team announcements.'
+        message: 'Notifications are active! You will receive live alerts for all team announcements.'
       });
     } else {
       setNotificationsEnabled(false);
@@ -221,18 +221,18 @@ export default function Announcements({ teamId, teamName, isLeader, members = []
         await dispatchPushNotification({
           teamId,
           userId: user?.id,
-          title: '📢 TeamSpace Native Push Test',
-          message: '🚀 Real push notification delivered directly to your Android device!'
+          title: 'TeamSpace Native Push Test',
+          message: 'Real push notification delivered directly to your Android device!'
         });
         setDiagnosticResult({
           success: true,
-          title: '✅ Alert Dispatched to Your Phone!',
-          message: 'The notification was delivered directly to your Android system notification tray!\n\n👉 Swipe down from the top of your phone screen to see it.'
+          title: 'Alert Dispatched to Your Phone!',
+          message: 'The notification was delivered directly to your Android system notification tray.\n\nSwipe down from the top of your phone screen to see it.'
         });
       } catch (err) {
         setDiagnosticResult({
           success: true,
-          title: '🔔 Alert Ready',
+          title: 'Alert Ready',
           message: 'Native FCM token is active on this device.'
         });
       }
@@ -242,7 +242,7 @@ export default function Announcements({ teamId, teamName, isLeader, members = []
     if (!('Notification' in window)) {
       setDiagnosticResult({
         success: false,
-        title: '❌ Browser Unsupported',
+        title: 'Browser Unsupported',
         message: 'This mobile browser does not support Web Notifications. Please open this site inside the Google Chrome app on Android.'
       });
       return;
@@ -259,8 +259,8 @@ export default function Announcements({ teamId, teamName, isLeader, members = []
     if (perm === 'denied') {
       setDiagnosticResult({
         success: false,
-        title: '❌ Chrome Blocked Notifications',
-        message: 'Notifications are blocked in your Chrome site permissions.\n\n👉 How to unblock in 5 seconds:\n1. Tap the lock/tune icon (🔒) beside the website link at the top of Chrome.\n2. Tap "Permissions" -> "Notifications" -> select "Allow".\n3. Tap "🧪 Test Alert" again!'
+        title: 'Chrome Blocked Notifications',
+        message: 'Notifications are blocked in your Chrome site permissions.\n\nHow to unblock:\n1. Tap the lock/tune icon beside the website link at the top of Chrome.\n2. Tap "Permissions" -> "Notifications" -> select "Allow".\n3. Tap "Test Alert" again.'
       });
       return;
     }
@@ -268,7 +268,7 @@ export default function Announcements({ teamId, teamName, isLeader, members = []
     if (perm !== 'granted') {
       setDiagnosticResult({
         success: false,
-        title: '⚠️ Permission Not Allowed',
+        title: 'Permission Not Allowed',
         message: 'Chrome did not grant notification permissions. Tap the button again and choose "Allow".'
       });
       return;
@@ -292,7 +292,7 @@ export default function Announcements({ teamId, teamName, isLeader, members = []
 
       const iconUrl = window.location.origin + '/logo.png';
       const options = {
-        body: '✅ If you see this, mobile notifications are 100% WORKING on your Android device!',
+        body: 'If you see this, mobile notifications are working on your Android device!',
         icon: iconUrl,
         badge: iconUrl,
         tag: 'teamspace-test-' + Date.now(),
@@ -301,9 +301,9 @@ export default function Announcements({ teamId, teamName, isLeader, members = []
       };
 
       if (reg && typeof reg.showNotification === 'function') {
-        await reg.showNotification('📢 TeamSpace Mobile Alert Test', options);
+        await reg.showNotification('TeamSpace Mobile Alert Test', options);
       } else if (typeof window !== 'undefined' && typeof window.Notification === 'function') {
-        try { new window.Notification('📢 TeamSpace Mobile Alert Test', options); } catch (e) {}
+        try { new window.Notification('TeamSpace Mobile Alert Test', options); } catch (e) {}
       }
 
       playNotificationChime();
@@ -311,13 +311,13 @@ export default function Announcements({ teamId, teamName, isLeader, members = []
 
       setDiagnosticResult({
         success: true,
-        title: '✅ Alert Sent to Your Phone!',
-        message: 'The notification was sent to your Android system tray!\n\n👉 Swipe down from the top of your phone screen to see it.\n\n⚠️ If you STILL do not see it in the top bar:\nYour Android phone OS has Chrome app notifications muted. Go to:\nPhone Settings -> Apps -> Chrome -> Notifications -> Turn ON "All Chrome notifications" & set to "Alerting".'
+        title: 'Alert Sent to Your Phone!',
+        message: 'The notification was sent to your Android system tray.\n\nSwipe down from the top of your phone screen to see it.\n\nNote: If you still do not see it in the top bar:\nYour Android phone OS has Chrome app notifications muted. Go to:\nPhone Settings -> Apps -> Chrome -> Notifications -> Turn ON "All Chrome notifications" and set to "Alerting".'
       });
     } catch (err) {
       setDiagnosticResult({
         success: false,
-        title: '⚠️ Service Worker Notification Error',
+        title: 'Service Worker Notification Error',
         message: `Failed to dispatch notification: ${err.message}`
       });
     }
@@ -405,7 +405,7 @@ export default function Announcements({ teamId, teamName, isLeader, members = []
     if (!message.trim() || posting) return;
 
     if (!deadline) {
-      alert('⚠️ Deadline is compulsory for announcements! Please select a deadline.');
+      alert('Deadline is compulsory for announcements. Please select a deadline.');
       return;
     }
 
@@ -478,11 +478,11 @@ export default function Announcements({ teamId, teamName, isLeader, members = []
       // Background Mobile Push: Notify offline phones like WhatsApp via Google FCM & Cloudflare Worker
       try {
         const authorName = profile?.username?.trim() || profile?.user_id || 'Team Member';
-        const notifPrefix = isImportant ? '⚠️ [IMPORTANT] ' : requiresAck ? '✍️ [ACK REQUIRED] ' : '';
+        const notifPrefix = isImportant ? '[IMPORTANT] ' : requiresAck ? '[ACK REQUIRED] ' : '';
         const teamTag = teamName ? ` • ${teamName}` : ' • TeamSpace';
         dispatchPushNotification({
           teamId,
-          title: `${notifPrefix}📢 ${authorName}${teamTag}`,
+          title: `${notifPrefix}${authorName}${teamTag}`,
           message: textToPost,
           url: window.location.origin + '/#/workspace',
           tag: 'team-announcement'
@@ -502,7 +502,7 @@ export default function Announcements({ teamId, teamName, isLeader, members = []
 
   const handleExtendAnnouncementDeadline = async (annId) => {
     if (!extendedAnnDate) {
-      alert('⚠️ Please select a new extended deadline.');
+      alert('Please select a new extended deadline.');
       return;
     }
 
@@ -551,13 +551,12 @@ export default function Announcements({ teamId, teamName, isLeader, members = []
       {inAppBanner && (
         <div className="pro-announcement-banner-toast">
           <div className="toast-left">
-            <span className="toast-icon">📢</span>
             <div className="toast-content">
               <div className="toast-title">{inAppBanner.title}</div>
               <div className="toast-body">{inAppBanner.body}</div>
               {inAppBanner.deadline && (
                 <div className="toast-deadline">
-                  ⏰ Due: {new Date(inAppBanner.deadline).toLocaleDateString()}
+                  Due: {new Date(inAppBanner.deadline).toLocaleDateString()}
                 </div>
               )}
             </div>
@@ -582,7 +581,7 @@ export default function Announcements({ teamId, teamName, isLeader, members = []
         }}
       >
         <div className="section-title" style={{ marginBottom: 0 }}>
-          📢 Team Announcements & Reminders
+          Team Announcements & Reminders
         </div>
 
         {/* ON / OFF Chrome Notification Switch + Test Button */}
@@ -608,7 +607,7 @@ export default function Announcements({ teamId, teamName, isLeader, members = []
                 : 'Click to turn ON Chrome notifications'
             }
           >
-            {notificationsEnabled ? '🔔 ON' : '🔕 OFF'}
+            {notificationsEnabled ? 'Alerts ON' : 'Alerts OFF'}
           </button>
           <button
             type="button"
@@ -624,7 +623,7 @@ export default function Announcements({ teamId, teamName, isLeader, members = []
             }}
             title="Send an immediate test alert to this phone/browser"
           >
-            🧪 Test Alert
+            Test Alert
           </button>
         </div>
       </div>
@@ -652,7 +651,6 @@ export default function Announcements({ teamId, teamName, isLeader, members = []
           gap: '0.85rem'
         }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', flex: 1, minWidth: '240px' }}>
-            <span style={{ fontSize: '1.5rem', lineHeight: 1 }}>📱</span>
             <div>
               <div style={{ fontWeight: 700, fontSize: '0.88rem', color: '#fff' }}>
                 Enable Instant Mobile Chrome Alerts
@@ -674,7 +672,7 @@ export default function Announcements({ teamId, teamName, isLeader, members = []
               boxShadow: '0 2px 10px rgba(108, 99, 255, 0.4)'
             }}
           >
-            🔔 Enable on Android
+            Enable on Android
           </button>
         </div>
       )}
@@ -725,7 +723,7 @@ export default function Announcements({ teamId, teamName, isLeader, members = []
         >
           <div style={{ display: 'flex', alignItems: 'center', gap: '6px', flexWrap: 'wrap' }}>
             <span style={{ fontSize: '0.8rem', color: '#fbbf24', fontWeight: 700 }}>
-              ⏰ Deadline <span style={{ color: '#f87171' }}>*(Compulsory)</span>:
+              Deadline <span style={{ color: '#f87171' }}>*(Compulsory)</span>:
             </span>
             <input
               type="date"
@@ -797,7 +795,7 @@ export default function Announcements({ teamId, teamName, isLeader, members = []
                 style={{ accentColor: '#f59e0b', width: '15px', height: '15px', cursor: 'pointer' }}
               />
               <span style={{ fontWeight: 600, color: isImportant ? '#fbbf24' : '#cbd5e1' }}>
-                ⚠️ Important
+                Important
               </span>
             </label>
 
@@ -809,7 +807,7 @@ export default function Announcements({ teamId, teamName, isLeader, members = []
                 style={{ accentColor: '#6C63FF', width: '15px', height: '15px', cursor: 'pointer' }}
               />
               <span style={{ fontWeight: 600, color: requiresAck ? '#a78bfa' : '#cbd5e1' }}>
-                ✍️ Require Member Sign-off
+                Require Member Sign-off
               </span>
             </label>
           </div>
@@ -819,7 +817,7 @@ export default function Announcements({ teamId, teamName, isLeader, members = []
             disabled={posting || !message.trim() || !deadline}
             className="btn btn-primary btn-small"
           >
-            {posting ? 'Broadcasting...' : '📢 Post Announcement'}
+            {posting ? 'Broadcasting...' : 'Post Announcement'}
           </button>
         </div>
       </form>
@@ -863,7 +861,7 @@ export default function Announcements({ teamId, teamName, isLeader, members = []
                           gap: '4px'
                         }}
                       >
-                        ⏰ Deadline:{' '}
+                        Deadline:{' '}
                         {new Date(ann.deadline).toLocaleDateString()}
                       </span>
                     )}
@@ -886,14 +884,14 @@ export default function Announcements({ teamId, teamName, isLeader, members = []
                           }}
                           title="Extend or update announcement deadline"
                         >
-                          ⏳ Extend
+                          Extend
                         </button>
                         <button
                           onClick={() => handleDelete(ann)}
                           className="item-delete-btn"
                           title="Delete announcement"
                         >
-                          🗑️
+                          Delete
                         </button>
                       </>
                     )}

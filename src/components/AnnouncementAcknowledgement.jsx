@@ -108,7 +108,7 @@ export default function AnnouncementAcknowledgement({ announcement, isLeader, te
       const senderName = profile?.username?.trim() || profile?.user_id || 'Team Leader';
       await dispatchPushNotification({
         teamId,
-        title: `✍️ ${senderName} (Action Required)`,
+        title: `${senderName} (Action Required)`,
         message: `Please acknowledge announcement: "${announcement.message.substring(0, 60)}..."`,
         url: window.location.origin + '/#/workspace',
         tag: 'ack-reminder'
@@ -134,12 +134,12 @@ export default function AnnouncementAcknowledgement({ announcement, isLeader, te
       <div className="ack-badges-row">
         {announcement.is_important && (
           <span className="ack-badge important-badge">
-            <span className="pulse-dot"></span> ⚠️ IMPORTANT ANNOUNCEMENT
+            <span className="pulse-dot"></span> IMPORTANT ANNOUNCEMENT
           </span>
         )}
         {announcement.requires_ack && (
           <span className="ack-badge required-badge">
-            ✍️ ACKNOWLEDGEMENT REQUIRED
+            ACKNOWLEDGEMENT REQUIRED
           </span>
         )}
       </div>
@@ -149,7 +149,6 @@ export default function AnnouncementAcknowledgement({ announcement, isLeader, te
         <div className="ack-action-container">
           {hasAcknowledged ? (
             <div className="ack-confirmed-banner">
-              <span className="ack-check-icon">✅</span>
               <span>
                 You acknowledged this announcement{' '}
                 {acknowledgedAt && (
@@ -166,7 +165,7 @@ export default function AnnouncementAcknowledgement({ announcement, isLeader, te
               disabled={submitting}
               className="btn-acknowledge-action"
             >
-              {submitting ? '⏳ Recording...' : '✋ Tap Here to Acknowledge'}
+              {submitting ? 'Recording...' : 'Tap Here to Acknowledge'}
             </button>
           )}
 
@@ -178,7 +177,7 @@ export default function AnnouncementAcknowledgement({ announcement, isLeader, te
               className="btn-leader-ack-stats"
               title="View member sign-off breakdown"
             >
-              📊 Sign-offs: <strong>{ackCount}/{activeMembersCount}</strong> ({ackPercentage}%)
+              Sign-offs: <strong>{ackCount}/{activeMembersCount}</strong> ({ackPercentage}%)
             </button>
           )}
         </div>
@@ -191,7 +190,7 @@ export default function AnnouncementAcknowledgement({ announcement, isLeader, te
             <div className="pro-ack-modal-header">
               <div>
                 <h3 style={{ margin: 0, fontSize: '1.1rem', color: '#fff' }}>
-                  📊 Announcement Acknowledgement Audit
+                  Announcement Acknowledgement Audit
                 </h3>
                 <p style={{ margin: '3px 0 0', fontSize: '0.8rem', color: '#8888aa' }}>
                   Real-time status of members who have verified reading this update.
@@ -234,7 +233,6 @@ export default function AnnouncementAcknowledgement({ announcement, isLeader, te
                 return (
                   <div key={m.user_id} className={`ack-member-row ${isAcked ? 'acked' : 'pending'}`}>
                     <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                      <span className="ack-status-dot">{isAcked ? '🟢' : '⏳'}</span>
                       <div>
                         <div style={{ fontWeight: 600, fontSize: '0.85rem', color: '#eee' }}>
                           {displayName} {m.role === 'leader' && <span className="leader-pill">LEADER</span>}
@@ -249,7 +247,7 @@ export default function AnnouncementAcknowledgement({ announcement, isLeader, te
                     <div style={{ textAlign: 'right' }}>
                       {isAcked ? (
                         <div style={{ fontSize: '0.76rem', color: '#34d399', fontWeight: 600 }}>
-                          ✅ {new Date(ackRecord.acknowledged_at).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
+                          {new Date(ackRecord.acknowledged_at).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
                           <div style={{ fontSize: '0.7rem', color: '#888' }}>
                             {new Date(ackRecord.acknowledged_at).toLocaleDateString()}
                           </div>
@@ -273,10 +271,10 @@ export default function AnnouncementAcknowledgement({ announcement, isLeader, te
                 style={{ width: '100%', padding: '9px 16px', fontWeight: 700 }}
               >
                 {reminderSent
-                  ? '✅ Push Notification Reminder Sent!'
+                  ? 'Push Notification Reminder Sent!'
                   : reminding
-                  ? '⏳ Dispatching Mobile Alert...'
-                  : '🔔 Send Android Push Reminder to Pending Members'}
+                  ? 'Dispatching Mobile Alert...'
+                  : 'Send Android Push Reminder to Pending Members'}
               </button>
             </div>
           </div>

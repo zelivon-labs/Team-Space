@@ -188,7 +188,7 @@ export default function WorkAttendance({ teamId, teamName, isLeader, members = [
         const teamTag = teamName ? ` • ${teamName}` : '';
         dispatchPushNotification({
           teamId,
-          title: `⏱️ ${leaderName}${teamTag}`,
+          title: `${leaderName}${teamTag}`,
           message: `Verified work attendance for session "${currentSession?.title || 'Daily Standup'}".`,
           url: window.location.origin + '/#/workspace',
           tag: 'attendance-recorded'
@@ -197,7 +197,7 @@ export default function WorkAttendance({ teamId, teamName, isLeader, members = [
 
       setCorrectionReason('');
       await loadAttendanceData();
-      alert('✅ Work attendance and verified contributions successfully saved!');
+      alert('Work attendance and verified contributions successfully saved.');
     } catch (err) {
       alert('Failed to save attendance: ' + err.message);
     } finally {
@@ -262,7 +262,6 @@ export default function WorkAttendance({ teamId, teamName, isLeader, members = [
       {/* Top Header */}
       <div className="attendance-header">
         <div className="attendance-title-box">
-          <span style={{ fontSize: '1.4rem' }}>⏱️</span>
           <div>
             <h3>Work Attendance & Contribution Tracking</h3>
             <p>Strictly leader-controlled attendance with verified contributions & audit trail.</p>
@@ -330,7 +329,6 @@ export default function WorkAttendance({ teamId, teamName, isLeader, members = [
       {/* Session Selector & Manager */}
       {sessions.length === 0 ? (
         <div className="attendance-empty-card">
-          <span style={{ fontSize: '2.5rem' }}>📅</span>
           <h4>No Attendance Sessions Recorded Yet</h4>
           <p>
             {isLeader 
@@ -343,7 +341,7 @@ export default function WorkAttendance({ teamId, teamName, isLeader, members = [
           <div className="session-select-row">
             <div className="flex gap-1" style={{ alignItems: 'center', flexWrap: 'wrap' }}>
               <span style={{ fontSize: '0.82rem', color: '#fbbf24', fontWeight: 700 }}>
-                📅 Work Session:
+                Work Session:
               </span>
               <select
                 className="form-input session-dropdown"
@@ -366,7 +364,7 @@ export default function WorkAttendance({ teamId, teamName, isLeader, members = [
                 className="btn btn-primary btn-sm"
                 style={{ fontWeight: 700, padding: '7px 18px' }}
               >
-                {saving ? 'Saving...' : '💾 Save & Verify Attendance'}
+                {saving ? 'Saving...' : 'Save & Verify Attendance'}
               </button>
             )}
           </div>
@@ -480,7 +478,7 @@ export default function WorkAttendance({ teamId, teamName, isLeader, members = [
           <div className="pro-task-modal">
             <div className="pro-task-modal-header">
               <div>
-                <h3 style={{ margin: 0, fontSize: '1.1rem', color: '#fff' }}>➕ Create Work Attendance Session</h3>
+                <h3 style={{ margin: 0, fontSize: '1.1rem', color: '#fff' }}>Create Work Attendance Session</h3>
                 <p style={{ margin: '3px 0 0', fontSize: '0.8rem', color: '#8888aa' }}>Set up a new tracking milestone, standup, or sprint day.</p>
               </div>
               <button onClick={() => setShowCreateSessionModal(false)} className="pro-settings-close-btn">✕</button>
@@ -529,7 +527,7 @@ export default function WorkAttendance({ teamId, teamName, isLeader, members = [
           <div className="pro-task-modal" style={{ maxWidth: '680px' }}>
             <div className="pro-task-modal-header">
               <div>
-                <h3 style={{ margin: 0, fontSize: '1.1rem', color: '#fff' }}>🛡️ Attendance Audit History</h3>
+                <h3 style={{ margin: 0, fontSize: '1.1rem', color: '#fff' }}>Attendance Audit History</h3>
                 <p style={{ margin: '3px 0 0', fontSize: '0.8rem', color: '#8888aa' }}>
                   Immutable log of all modifications and status adjustments made by leaders.
                 </p>

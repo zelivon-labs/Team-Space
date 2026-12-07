@@ -33,7 +33,7 @@ self.addEventListener('message', (event) => {
       silent: false,
       ...options
     };
-    self.registration.showNotification(title || '📢 TeamSpace Alert', resolvedOptions);
+    self.registration.showNotification(title || 'TeamSpace Alert', resolvedOptions);
   }
 });
 
@@ -41,7 +41,7 @@ self.addEventListener('message', (event) => {
 self.addEventListener('push', (event) => {
   const origin = self.location.origin;
   let data = {
-    title: '📢 TeamSpace Alert',
+    title: 'TeamSpace Alert',
     body: 'New update from your team workspace!',
     icon: origin + '/logo.png',
     badge: origin + '/logo.png',
@@ -73,7 +73,7 @@ self.addEventListener('push', (event) => {
       timestamp: Date.now()
     },
     actions: [
-      { action: 'open', title: '👀 Open' }
+      { action: 'open', title: 'Open' }
     ],
     renotify: true,
     requireInteraction: true,

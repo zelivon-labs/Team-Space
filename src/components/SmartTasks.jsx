@@ -157,7 +157,7 @@ export default function SmartTasks({ teamId, teamName, isLeader, members = [] })
           dispatchPushNotification({
             teamId,
             userId: newAssignee,
-            title: `📋 ${assignerName}${teamTag}`,
+            title: `${assignerName}${teamTag}`,
             message: `Assigned task: "${newTitle}" (Priority: ${newPriority.toUpperCase()}, Due: ${new Date(newDeadline).toLocaleDateString()})`,
             url: window.location.origin + '/#/workspace',
             tag: 'task-assigned'
@@ -251,7 +251,7 @@ export default function SmartTasks({ teamId, teamName, isLeader, members = [] })
         const teamTag = teamName ? ` • ${teamName}` : '';
         dispatchPushNotification({
           teamId,
-          title: `👀 ${submitterName}${teamTag}`,
+          title: `${submitterName}${teamTag}`,
           message: `Submitted task for review: "${showSubmitModal.title}"`,
           url: window.location.origin + '/#/workspace',
           tag: 'task-review'
@@ -301,9 +301,7 @@ export default function SmartTasks({ teamId, teamName, isLeader, members = [] })
           dispatchPushNotification({
             teamId,
             userId: showReviewModal.assigned_to,
-            title: decision === 'approve'
-              ? `🎉 ${leaderName}${teamTag}`
-              : `⚠️ ${leaderName}${teamTag}`,
+            title: `${leaderName}${teamTag}`,
             message: decision === 'approve'
               ? `Approved "${showReviewModal.title}". Task is completed!`
               : `Requested revisions on "${showReviewModal.title}": "${feedbackNotes.trim()}"`,
@@ -502,18 +500,18 @@ export default function SmartTasks({ teamId, teamName, isLeader, members = [] })
                 {/* Feedback or Notes Callout if changes requested or review pending */}
                 {task.status === 'changes_requested' && task.leader_feedback && (
                   <div className="task-feedback-box changes">
-                    <strong style={{ color: '#f87171' }}>⚠️ Revision Notes from Leader:</strong>
+                    <strong style={{ color: '#f87171' }}>Revision Notes from Leader:</strong>
                     <p style={{ margin: '4px 0 0', fontSize: '0.82rem' }}>{task.leader_feedback}</p>
                   </div>
                 )}
 
                 {task.status === 'review_pending' && task.submission_notes && (
                   <div className="task-feedback-box review">
-                    <strong style={{ color: '#fbbf24' }}>📤 Member Submission Attached:</strong>
+                    <strong style={{ color: '#fbbf24' }}>Member Submission Attached:</strong>
                     <p style={{ margin: '4px 0 0', fontSize: '0.82rem' }}>{task.submission_notes}</p>
                     {getSafeExternalUrl(task.submission_link) && (
                       <a href={getSafeExternalUrl(task.submission_link)} target="_blank" rel="noopener noreferrer" className="task-proof-link">
-                        🔗 Open Work Link / PR
+                        Open Work Link / PR
                       </a>
                     )}
                   </div>
@@ -532,7 +530,7 @@ export default function SmartTasks({ teamId, teamName, isLeader, members = [] })
                   <div className="task-meta-item">
                     <span className="task-meta-label">Deadline:</span>
                     <span className={`task-meta-val ${isOverdue ? 'overdue' : ''}`}>
-                      ⏰ {new Date(task.deadline).toLocaleDateString()}
+                      {new Date(task.deadline).toLocaleDateString()}
                       {isOverdue && ' (OVERDUE)'}
                     </span>
                   </div>
@@ -585,13 +583,13 @@ export default function SmartTasks({ teamId, teamName, isLeader, members = [] })
                       }}
                       className="btn btn-review-action w-full"
                     >
-                      🔍 Review & Approve / Request Changes
+                      Review & Approve / Request Changes
                     </button>
                   )}
 
                   {task.status === 'completed' && (
                     <div className="task-completed-label">
-                      ✨ Task Completed & Verified
+                      Task Completed & Verified
                     </div>
                   )}
                 </div>
@@ -607,7 +605,7 @@ export default function SmartTasks({ teamId, teamName, isLeader, members = [] })
           <div className="pro-task-modal">
             <div className="pro-task-modal-header">
               <div>
-                <h3 style={{ margin: 0, fontSize: '1.1rem', color: '#fff' }}>➕ Assign New Team Task</h3>
+                <h3 style={{ margin: 0, fontSize: '1.1rem', color: '#fff' }}>Assign New Team Task</h3>
                 <p style={{ margin: '3px 0 0', fontSize: '0.8rem', color: '#8888aa' }}>Set clear expectations, priority, assignees, and deadlines.</p>
               </div>
               <button onClick={() => setShowCreateModal(false)} className="pro-settings-close-btn">✕</button>
@@ -648,7 +646,7 @@ export default function SmartTasks({ teamId, teamName, isLeader, members = [] })
                     <option value="low">Low Priority</option>
                     <option value="medium">Medium Priority</option>
                     <option value="high">High Priority</option>
-                    <option value="critical">🚨 Critical / Blocker</option>
+                    <option value="critical">Critical / Blocker</option>
                   </select>
                 </div>
 
@@ -720,7 +718,7 @@ export default function SmartTasks({ teamId, teamName, isLeader, members = [] })
                   Cancel
                 </button>
                 <button type="submit" disabled={creating} className="btn btn-primary">
-                  {creating ? 'Assigning Task...' : '🚀 Assign Task'}
+                  {creating ? 'Assigning Task...' : 'Assign Task'}
                 </button>
               </div>
             </form>
@@ -734,7 +732,7 @@ export default function SmartTasks({ teamId, teamName, isLeader, members = [] })
           <div className="pro-task-modal">
             <div className="pro-task-modal-header">
               <div>
-                <h3 style={{ margin: 0, fontSize: '1.1rem', color: '#fff' }}>📤 Submit Task for Review</h3>
+                <h3 style={{ margin: 0, fontSize: '1.1rem', color: '#fff' }}>Submit Task for Review</h3>
                 <p style={{ margin: '3px 0 0', fontSize: '0.8rem', color: '#8888aa' }}>
                   {showSubmitModal.title}
                 </p>
@@ -771,7 +769,7 @@ export default function SmartTasks({ teamId, teamName, isLeader, members = [] })
                   Cancel
                 </button>
                 <button type="submit" disabled={submitting} className="btn btn-primary">
-                  {submitting ? 'Submitting...' : '🚀 Submit for Leader Review'}
+                  {submitting ? 'Submitting...' : 'Submit for Leader Review'}
                 </button>
               </div>
             </form>
@@ -785,7 +783,7 @@ export default function SmartTasks({ teamId, teamName, isLeader, members = [] })
           <div className="pro-task-modal">
             <div className="pro-task-modal-header">
               <div>
-                <h3 style={{ margin: 0, fontSize: '1.1rem', color: '#fff' }}>🔍 Review Member Work</h3>
+                <h3 style={{ margin: 0, fontSize: '1.1rem', color: '#fff' }}>Review Member Work</h3>
                 <p style={{ margin: '3px 0 0', fontSize: '0.8rem', color: '#8888aa' }}>
                   {showReviewModal.title}
                 </p>
@@ -803,7 +801,7 @@ export default function SmartTasks({ teamId, teamName, isLeader, members = [] })
                 {getSafeExternalUrl(showReviewModal.submission_link) && (
                   <div style={{ marginTop: '8px' }}>
                     <a href={getSafeExternalUrl(showReviewModal.submission_link)} target="_blank" rel="noopener noreferrer" className="task-proof-link">
-                      🔗 Open Submitted Work Link
+                      Open Submitted Work Link
                     </a>
                   </div>
                 )}

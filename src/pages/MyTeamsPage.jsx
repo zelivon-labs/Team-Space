@@ -48,7 +48,6 @@ export default function MyTeamsPage() {
       {/* Personal Quote */}
       {profile?.personal_quote && (
         <div className="personal-quote">
-          <span className="quote-icon">💭</span>
           <em>"{profile.personal_quote}"</em>
         </div>
       )}

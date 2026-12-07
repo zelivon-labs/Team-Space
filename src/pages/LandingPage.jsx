@@ -11,7 +11,7 @@ export default function LandingPage() {
       {/* Hero */}
       <div className="hero-section">
         <div className="hero-badge" style={{ fontWeight: 700, letterSpacing: '0.5px' }}>
-          ✨ Enterprise Team Collaboration &amp; Agile Execution Platform
+          Enterprise Team Collaboration &amp; Agile Execution Platform
         </div>
         <h1 className="landing-title">
           Your Team's<br />

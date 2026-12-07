@@ -43,12 +43,12 @@ export default function PersonalTodos({ teams }) {
     if (!taskText.trim() || adding) return;
 
     if (!dueDate) {
-      alert('⚠️ Deadline is compulsory for tasks! Please select a deadline.');
+      alert('Deadline is compulsory for tasks. Please select a deadline.');
       return;
     }
 
     if (pendingTodos.length >= MAX_PRIORITY_TASKS) {
-      alert('🎯 Priority Limit Reached: You already have 5 active priority tasks! Firstly finish these 5 priority tasks, after that do other or set other.');
+      alert('Priority Limit Reached: You already have 5 active priority tasks. Finish these 5 priority tasks first before adding another.');
       return;
     }
 
@@ -177,7 +177,7 @@ export default function PersonalTodos({ teams }) {
             </div>
           </div>
           <div className="limit-banner-footer">
-            👉 Complete (<strong>✓</strong>) or Delete (<strong>🗑️</strong>) any of your 5 active tasks below to unlock a new task slot.
+            Complete or Delete any of your 5 active tasks below to unlock a new task slot.
           </div>
         </div>
       ) : (
@@ -255,7 +255,7 @@ export default function PersonalTodos({ teams }) {
           </div>
         ) : pendingTodos.length === 0 ? (
           <div className="simple-empty-note">
-            ✨ No pending tasks. Add a priority task with a deadline above!
+            No pending tasks. Add a priority task with a deadline above.
           </div>
         ) : (
           <div className="simple-task-list">
@@ -271,7 +271,7 @@ export default function PersonalTodos({ teams }) {
                     <span className="simple-task-text">{todo.task_text}</span>
                     {todo.due_date && (
                       <span className={`simple-deadline-tag ${overdue ? 'tag-overdue' : ''}`}>
-                        📅 Due: {new Date(todo.due_date).toLocaleDateString()}
+                        Due: {new Date(todo.due_date).toLocaleDateString()}
                       </span>
                     )}
                   </div>
@@ -279,13 +279,13 @@ export default function PersonalTodos({ teams }) {
                   {/* Deadline Passed Prompt: Complete or Extend */}
                   {overdue ? (
                     <div className="simple-overdue-alert">
-                      <span className="alert-text">⚠️ Deadline passed! Did you complete it?</span>
+                      <span className="alert-text">Deadline passed! Did you complete it?</span>
                       <div className="simple-btn-group">
                         <button
                           onClick={() => handleToggle(todo)}
                           className="simple-complete-btn"
                         >
-                          ✅ Completed
+                          Completed
                         </button>
                         <button
                           onClick={() => {
@@ -294,7 +294,7 @@ export default function PersonalTodos({ teams }) {
                           }}
                           className="simple-extend-btn"
                         >
-                          ⏳ Extend Time
+                          Extend Time
                         </button>
                       </div>
 
@@ -344,14 +344,14 @@ export default function PersonalTodos({ teams }) {
                           className="simple-extend-btn-normal"
                           title="Extend or change task deadline"
                         >
-                          ⏳ Extend
+                          Extend
                         </button>
                         <button
                           onClick={() => handleDelete(todo.id)}
                           className="simple-del-btn"
                           title="Delete task"
                         >
-                          🗑️
+                          Delete
                         </button>
                       </div>
 
@@ -397,7 +397,7 @@ export default function PersonalTodos({ teams }) {
       {completedTodos.length > 0 && (
         <div className="simple-completed-record">
           <div className="record-header">
-            <h4>📋 Record of Completed Tasks ({completedTodos.length})</h4>
+            <h4>Record of Completed Tasks ({completedTodos.length})</h4>
           </div>
           <div className="simple-task-list">
             {completedTodos.map((todo) => (
@@ -423,7 +423,7 @@ export default function PersonalTodos({ teams }) {
                     className="simple-del-btn"
                     title="Delete permanently"
                   >
-                    🗑️
+                    Delete
                   </button>
                 </div>
               </div>

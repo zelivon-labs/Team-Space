@@ -107,7 +107,7 @@ export default function NotificationPreferences() {
       await loadDeviceCount();
       setStatusMessage({
         type: 'success',
-        title: '✅ Native Android Notifications Active!',
+        title: 'Native Android Notifications Active',
         body: 'Your device is linked to TeamSpace High-Priority Push Gateway for instant heads-up alerts.'
       });
       return;
@@ -116,7 +116,7 @@ export default function NotificationPreferences() {
     if (!('Notification' in window)) {
       setStatusMessage({
         type: 'error',
-        title: '❌ Browser Unsupported',
+        title: 'Browser Unsupported',
         body: 'This browser does not support Web Push notifications. Please open in Google Chrome on Android.'
       });
       return;
@@ -131,7 +131,7 @@ export default function NotificationPreferences() {
         await loadDeviceCount();
         setStatusMessage({
           type: 'success',
-          title: '✅ Push Notifications Active!',
+          title: 'Push Notifications Active',
           body: ok
             ? 'This device is now registered to receive background push notifications from TeamSpace!'
             : 'Permission granted! Active on this browser.'
@@ -139,7 +139,7 @@ export default function NotificationPreferences() {
       } else if (result === 'denied') {
         setStatusMessage({
           type: 'denied',
-          title: '⚠️ Notifications Blocked',
+          title: 'Notifications Blocked',
           body: 'Chrome blocked notifications for this site. Follow the unblock guide below to enable them.'
         });
       }
@@ -154,18 +154,18 @@ export default function NotificationPreferences() {
         setTesting(true);
         await dispatchPushNotification({
           userId: user?.id,
-          title: '📢 TeamSpace Native Push Test',
-          message: '🚀 Real-time push notification delivered directly to your Android device!'
+          title: 'TeamSpace Native Push Test',
+          message: 'Real-time push notification delivered directly to your Android device!'
         });
         setStatusMessage({
           type: 'success',
-          title: '🔔 Native Alert Dispatched!',
+          title: 'Native Alert Dispatched',
           body: 'TeamSpace push service has sent a high-priority heads-up alert to your phone! Swipe down to view it.'
         });
       } catch (err) {
         setStatusMessage({
           type: 'error',
-          title: '⚠️ Dispatch Note',
+          title: 'Dispatch Note',
           body: err.message
         });
       } finally {
@@ -191,8 +191,8 @@ export default function NotificationPreferences() {
         if (result && result.status === 'success') {
           setStatusMessage({
             type: 'success',
-            title: '🚀 Real Push Dispatched to Phone!',
-            body: 'Web Push was sent through Google FCM servers!\n👉 Swipe down from the top of your phone screen to see the native alert.'
+            title: 'Real Push Dispatched to Phone',
+            body: 'Web Push was sent through Google FCM servers.\nSwipe down from the top of your phone screen to see the native alert.'
           });
           return;
         }
@@ -212,7 +212,7 @@ export default function NotificationPreferences() {
 
       const iconUrl = window.location.origin + '/logo.png';
       const options = {
-        body: '🚀 Web Push is working! You will receive closed-browser alerts for tasks, announcements & attendance.',
+        body: 'Web Push is working! You will receive closed-browser alerts for tasks, announcements & attendance.',
         icon: iconUrl,
         badge: iconUrl,
         tag: 'teamspace-test-' + Date.now(),
@@ -221,20 +221,20 @@ export default function NotificationPreferences() {
       };
 
       if (reg && typeof reg.showNotification === 'function') {
-        await reg.showNotification('📢 TeamSpace Android Push Test', options);
+        await reg.showNotification('TeamSpace Android Push Test', options);
       } else if (typeof window !== 'undefined' && typeof window.Notification === 'function') {
-        try { new window.Notification('📢 TeamSpace Android Push Test', options); } catch (e) {}
+        try { new window.Notification('TeamSpace Android Push Test', options); } catch (e) {}
       }
 
       setStatusMessage({
         type: 'success',
-        title: '🔔 Test Alert Dispatched!',
+        title: 'Test Alert Dispatched',
         body: 'Check your phone’s system notification drawer (swipe down from top of screen).'
       });
     } catch (e) {
       setStatusMessage({
         type: 'error',
-        title: '⚠️ Failed to Send Alert',
+        title: 'Failed to Send Alert',
         body: e.message
       });
     } finally {
@@ -245,7 +245,7 @@ export default function NotificationPreferences() {
   if (!isSupported) {
     return (
       <div className="notif-card-warning">
-        <h4>⚠️ Notifications Unsupported</h4>
+        <h4>Notifications Unsupported</h4>
         <p>This browser environment does not support background Service Worker notifications. For the best Android experience, please use <strong>Google Chrome</strong>.</p>
       </div>
     );
@@ -256,9 +256,16 @@ export default function NotificationPreferences() {
       {/* Device Status Bar */}
       <div className="notif-status-card">
         <div className="notif-status-left">
-          <span className="notif-status-badge-icon">
-            {permission === 'granted' ? '🟢' : permission === 'denied' ? '🔴' : '🟡'}
-          </span>
+          <span
+            className="notif-status-badge-icon"
+            style={{
+              width: '10px',
+              height: '10px',
+              borderRadius: '50%',
+              display: 'inline-block',
+              backgroundColor: permission === 'granted' ? '#34d399' : permission === 'denied' ? '#f87171' : '#fbbf24'
+            }}
+          />
           <div>
             <h4 style={{ margin: 0, fontSize: '0.95rem', color: '#fff' }}>
               System Permission: <span style={{ textTransform: 'capitalize', color: permission === 'granted' ? '#34d399' : permission === 'denied' ? '#f87171' : '#fbbf24' }}>{permission}</span>
@@ -278,7 +285,7 @@ export default function NotificationPreferences() {
               className="btn btn-primary btn-sm"
               style={{ fontWeight: 600 }}
             >
-              🔔 Enable Notifications
+              Enable Notifications
             </button>
           ) : (
             <button 
@@ -288,7 +295,7 @@ export default function NotificationPreferences() {
               className="btn btn-secondary btn-sm"
               style={{ border: '1px solid rgba(108, 99, 255, 0.4)' }}
             >
-              {testing ? '⏳ Dispatching...' : '🧪 Test Alert'}
+              {testing ? 'Dispatching...' : 'Test Alert'}
             </button>
           )}
         </div>
@@ -314,13 +321,13 @@ export default function NotificationPreferences() {
       {permission === 'denied' && (
         <div className="notif-unblock-guide">
           <h5 style={{ margin: '0 0 8px', color: '#f87171', display: 'flex', alignItems: 'center', gap: '6px' }}>
-            <span>🔒</span> How to Unblock Notifications in Chrome (Android & Desktop)
+            How to Unblock Notifications in Chrome (Android & Desktop)
           </h5>
           <ol style={{ margin: 0, paddingLeft: '1.2rem', fontSize: '0.82rem', color: '#aaaab8', lineHeight: '1.5' }}>
-            <li>Tap the <strong>Lock / Tune icon (🔒 / ⚙️)</strong> beside the URL in your Chrome address bar.</li>
+            <li>Tap the <strong>Lock / Tune icon</strong> beside the URL in your Chrome address bar.</li>
             <li>Select <strong>Permissions</strong> or <strong>Site Settings</strong>.</li>
             <li>Locate <strong>Notifications</strong> and tap <strong>Allow</strong>.</li>
-            <li>Return here and tap <strong>"🧪 Test Alert"</strong> to verify.</li>
+            <li>Return here and tap <strong>"Test Alert"</strong> to verify.</li>
           </ol>
         </div>
       )}
@@ -331,7 +338,7 @@ export default function NotificationPreferences() {
         <div className="notif-toggle-list">
           <label className="notif-toggle-item">
             <div className="notif-toggle-info">
-              <span className="notif-toggle-title">📢 Announcements & Acknowledgements</span>
+              <span className="notif-toggle-title">Announcements & Acknowledgements</span>
               <span className="notif-toggle-desc">Instant alerts when leaders post important updates or request sign-offs.</span>
             </div>
             <input 
@@ -344,7 +351,7 @@ export default function NotificationPreferences() {
 
           <label className="notif-toggle-item">
             <div className="notif-toggle-info">
-              <span className="notif-toggle-title">📋 Smart Tasks & Submissions</span>
+              <span className="notif-toggle-title">Smart Tasks & Submissions</span>
               <span className="notif-toggle-desc">Alerts when tasks are assigned to you, reviewed, or approved.</span>
             </div>
             <input 
@@ -357,7 +364,7 @@ export default function NotificationPreferences() {
 
           <label className="notif-toggle-item">
             <div className="notif-toggle-info">
-              <span className="notif-toggle-title">⏱️ Work Attendance & Verification</span>
+              <span className="notif-toggle-title">Work Attendance & Verification</span>
               <span className="notif-toggle-desc">Alerts when team leaders record daily work contributions or notes.</span>
             </div>
             <input 
@@ -370,7 +377,7 @@ export default function NotificationPreferences() {
 
           <label className="notif-toggle-item">
             <div className="notif-toggle-info">
-              <span className="notif-toggle-title">⏰ Deadline Reminders</span>
+              <span className="notif-toggle-title">Deadline Reminders</span>
               <span className="notif-toggle-desc">Automated alerts before task deadlines or announcement cutoffs.</span>
             </div>
             <input 
