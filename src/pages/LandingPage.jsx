@@ -10,7 +10,7 @@ export default function LandingPage() {
     <div className="landing">
       {/* Hero */}
       <div className="hero-section">
-        <div className="hero-badge" style={{ fontWeight: 700, letterSpacing: '0.5px' }}>
+        <div className="hero-badge">
           Enterprise Team Collaboration &amp; Agile Execution Platform
         </div>
         <h1 className="landing-title">
@@ -40,8 +40,7 @@ export default function LandingPage() {
             href="https://github.com/AsutoshMishra-Engineer/Team-Space/releases/latest"
             target="_blank"
             rel="noopener noreferrer"
-            className="btn btn-ghost btn-hero"
-            style={{ border: '1px solid rgba(255, 255, 255, 0.15)', display: 'inline-flex', alignItems: 'center', gap: '6px' }}
+            className="btn btn-secondary btn-hero"
           >
             Download Android APK
           </a>
@@ -75,7 +74,7 @@ export default function LandingPage() {
       {/* Features */}
       <div className="landing-features">
         <div className="feature-card">
-          <div className="feature-icon-wrap" style={{ background: 'rgba(108,99,255,0.12)', color: 'var(--accent)' }}>
+          <div className="feature-icon-wrap">
             <ShieldIcon size={22} />
           </div>
           <h3 className="feature-title">Private Teams</h3>
@@ -84,7 +83,7 @@ export default function LandingPage() {
           </p>
         </div>
         <div className="feature-card">
-          <div className="feature-icon-wrap" style={{ background: 'rgba(34,197,94,0.12)', color: '#22c55e' }}>
+          <div className="feature-icon-wrap">
             <ChatIcon size={22} />
           </div>
           <h3 className="feature-title">Real-time Chat</h3>
@@ -93,7 +92,7 @@ export default function LandingPage() {
           </p>
         </div>
         <div className="feature-card">
-          <div className="feature-icon-wrap" style={{ background: 'rgba(245,158,11,0.12)', color: '#f59e0b' }}>
+          <div className="feature-icon-wrap">
             <FolderIcon size={22} />
           </div>
           <h3 className="feature-title">File Sharing</h3>
@@ -102,7 +101,7 @@ export default function LandingPage() {
           </p>
         </div>
         <div className="feature-card">
-          <div className="feature-icon-wrap" style={{ background: 'rgba(108,99,255,0.12)', color: 'var(--accent)' }}>
+          <div className="feature-icon-wrap">
             <SparklesIcon size={22} />
           </div>
           <h3 className="feature-title">Native AI Assistant</h3>
@@ -111,7 +110,7 @@ export default function LandingPage() {
           </p>
         </div>
         <div className="feature-card">
-          <div className="feature-icon-wrap" style={{ background: 'rgba(56,189,248,0.12)', color: '#38bdf8' }}>
+          <div className="feature-icon-wrap">
             <TasksIcon size={22} />
           </div>
           <h3 className="feature-title">Personal Todos</h3>
@@ -120,7 +119,7 @@ export default function LandingPage() {
           </p>
         </div>
         <div className="feature-card">
-          <div className="feature-icon-wrap" style={{ background: 'rgba(167,139,250,0.12)', color: '#a78bfa' }}>
+          <div className="feature-icon-wrap">
             <SettingsIcon size={22} />
           </div>
           <h3 className="feature-title">Custom Themes</h3>

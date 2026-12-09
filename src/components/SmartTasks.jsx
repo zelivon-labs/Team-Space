@@ -605,8 +605,8 @@ export default function SmartTasks({ teamId, teamName, isLeader, members = [] })
           <div className="pro-task-modal">
             <div className="pro-task-modal-header">
               <div>
-                <h3 style={{ margin: 0, fontSize: '1.1rem', color: '#fff' }}>Assign New Team Task</h3>
-                <p style={{ margin: '3px 0 0', fontSize: '0.8rem', color: '#8888aa' }}>Set clear expectations, priority, assignees, and deadlines.</p>
+                <h3 style={{ margin: 0, fontSize: '1.1rem', color: 'var(--text-primary)' }}>Assign New Team Task</h3>
+                <p style={{ margin: '3px 0 0', fontSize: '0.8rem', color: 'var(--text-muted)' }}>Set clear expectations, priority, assignees, and deadlines.</p>
               </div>
               <button onClick={() => setShowCreateModal(false)} className="pro-settings-close-btn">✕</button>
             </div>
@@ -732,8 +732,8 @@ export default function SmartTasks({ teamId, teamName, isLeader, members = [] })
           <div className="pro-task-modal">
             <div className="pro-task-modal-header">
               <div>
-                <h3 style={{ margin: 0, fontSize: '1.1rem', color: '#fff' }}>Submit Task for Review</h3>
-                <p style={{ margin: '3px 0 0', fontSize: '0.8rem', color: '#8888aa' }}>
+                <h3 style={{ margin: 0, fontSize: '1.1rem', color: 'var(--text-primary)' }}>Submit Task for Review</h3>
+                <p style={{ margin: '3px 0 0', fontSize: '0.8rem', color: 'var(--text-muted)' }}>
                   {showSubmitModal.title}
                 </p>
               </div>
@@ -783,8 +783,8 @@ export default function SmartTasks({ teamId, teamName, isLeader, members = [] })
           <div className="pro-task-modal">
             <div className="pro-task-modal-header">
               <div>
-                <h3 style={{ margin: 0, fontSize: '1.1rem', color: '#fff' }}>Review Member Work</h3>
-                <p style={{ margin: '3px 0 0', fontSize: '0.8rem', color: '#8888aa' }}>
+                <h3 style={{ margin: 0, fontSize: '1.1rem', color: 'var(--text-primary)' }}>Review Member Work</h3>
+                <p style={{ margin: '3px 0 0', fontSize: '0.8rem', color: 'var(--text-muted)' }}>
                   {showReviewModal.title}
                 </p>
               </div>
@@ -795,7 +795,7 @@ export default function SmartTasks({ teamId, teamName, isLeader, members = [] })
               {/* Member notes */}
               <div className="task-review-submission-box">
                 <span className="task-meta-label">Submitted by Assignee:</span>
-                <p style={{ margin: '6px 0', fontSize: '0.88rem', color: '#eee', whiteSpace: 'pre-wrap' }}>
+                <p style={{ margin: '6px 0', fontSize: '0.88rem', color: 'var(--text-primary)', whiteSpace: 'pre-wrap' }}>
                   {showReviewModal.submission_notes || 'No notes provided.'}
                 </p>
                 {getSafeExternalUrl(showReviewModal.submission_link) && (
@@ -848,11 +848,11 @@ export default function SmartTasks({ teamId, teamName, isLeader, members = [] })
           <div className="pro-task-modal">
             <div className="pro-task-modal-header">
               <div>
-                <h3 style={{ margin: 0, fontSize: '1.1rem', color: '#fff' }}>
+                <h3 style={{ margin: 0, fontSize: '1.1rem', color: 'var(--text-primary)' }}>
                   <ClockIcon size={16} style={{ display: 'inline', verticalAlign: '-2px', marginRight: 6 }} />
                   Task Activity Audit Log
                 </h3>
-                <p style={{ margin: '3px 0 0', fontSize: '0.8rem', color: '#8888aa' }}>{showHistoryModal.title}</p>
+                <p style={{ margin: '3px 0 0', fontSize: '0.8rem', color: 'var(--text-muted)' }}>{showHistoryModal.title}</p>
               </div>
               <button onClick={() => setShowHistoryModal(null)} className="pro-settings-close-btn">✕</button>
             </div>

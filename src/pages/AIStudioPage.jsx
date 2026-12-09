@@ -362,7 +362,7 @@ export default function AIStudioPage() {
               <SparklesIcon size={20} />
             </span>
             <div>
-              <h1 style={{ margin: 0, fontSize: '1.25rem', color: '#fff', lineHeight: 1.2 }}>AI Chatbot</h1>
+              <h1 style={{ margin: 0, fontSize: '1.25rem', color: 'var(--text-primary)', lineHeight: 1.2 }}>AI Chatbot</h1>
               <p className="ai-studio-desc" style={{ margin: '2px 0 0', fontSize: '0.8rem', color: '#8888aa' }}>
                 Dedicated technical workspace for software architecture, code optimization, database schemas, and sprint execution.
               </p>

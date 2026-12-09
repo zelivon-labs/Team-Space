@@ -35,13 +35,13 @@ class ErrorBoundary extends React.Component {
           flexDirection: 'column',
           alignItems: 'center',
           justifyContent: 'center',
-          background: '#07070f',
-          color: '#eee',
+          background: 'var(--bg-primary)',
+          color: 'var(--text-primary)',
           padding: '2rem',
           textAlign: 'center'
         }}>
-          <h2 style={{ color: '#f87171', marginBottom: '0.5rem' }}>App Encountered an Issue</h2>
-          <p style={{ color: '#9090b8', maxWidth: '480px', marginBottom: '1.5rem', fontSize: '0.9rem' }}>
+          <h2 style={{ color: 'var(--danger)', marginBottom: '0.5rem' }}>App Encountered an Issue</h2>
+          <p style={{ color: 'var(--text-muted)', maxWidth: '480px', marginBottom: '1.5rem', fontSize: '0.9rem' }}>
             {this.state.error?.message || 'Something went wrong while rendering.'}
           </p>
           <div style={{ display: 'flex', gap: '0.75rem', flexWrap: 'wrap', justifyContent: 'center' }}>
@@ -60,8 +60,7 @@ class ErrorBoundary extends React.Component {
                 window.location.href = '/#/workspace';
                 window.location.reload();
               }}
-              className="btn btn-ghost"
-              style={{ background: 'rgba(255, 255, 255, 0.08)' }}
+              className="btn btn-secondary"
             >
               ← Back to My Teams
             </button>

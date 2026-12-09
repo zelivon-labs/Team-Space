@@ -267,10 +267,10 @@ export default function NotificationPreferences() {
             }}
           />
           <div>
-            <h4 style={{ margin: 0, fontSize: '0.95rem', color: '#fff' }}>
-              System Permission: <span style={{ textTransform: 'capitalize', color: permission === 'granted' ? '#34d399' : permission === 'denied' ? '#f87171' : '#fbbf24' }}>{permission}</span>
+            <h4 style={{ margin: 0, fontSize: '0.95rem', color: 'var(--text-primary)' }}>
+              System Permission: <span style={{ textTransform: 'capitalize', color: permission === 'granted' ? 'var(--success)' : permission === 'denied' ? 'var(--danger)' : 'var(--warning)' }}>{permission}</span>
             </h4>
-            <p style={{ margin: '3px 0 0', fontSize: '0.8rem', color: '#8888aa' }}>
+            <p style={{ margin: '3px 0 0', fontSize: '0.8rem', color: 'var(--text-muted)' }}>
               {permission === 'granted' 
                 ? `Active & Subscribed • ${deviceCount} device(s) registered for this account` 
                 : 'Enable notifications to receive background team updates on your phone.'}
@@ -293,7 +293,7 @@ export default function NotificationPreferences() {
               onClick={handleTestAlert}
               disabled={testing}
               className="btn btn-secondary btn-sm"
-              style={{ border: '1px solid rgba(108, 99, 255, 0.4)' }}
+              style={{ border: '1px solid var(--accent-border)' }}
             >
               {testing ? 'Dispatching...' : 'Test Alert'}
             </button>
@@ -308,7 +308,7 @@ export default function NotificationPreferences() {
             <strong>{statusMessage.title}</strong>
             <button 
               onClick={() => setStatusMessage(null)} 
-              style={{ background: 'none', border: 'none', color: '#bbb', cursor: 'pointer', fontSize: '1rem' }}
+              style={{ background: 'none', border: 'none', color: 'var(--text-muted)', cursor: 'pointer', fontSize: '1rem' }}
             >
               ✕
             </button>
@@ -320,10 +320,10 @@ export default function NotificationPreferences() {
       {/* Android Chrome Unblock Guide */}
       {permission === 'denied' && (
         <div className="notif-unblock-guide">
-          <h5 style={{ margin: '0 0 8px', color: '#f87171', display: 'flex', alignItems: 'center', gap: '6px' }}>
+          <h5 style={{ margin: '0 0 8px', color: 'var(--danger)', display: 'flex', alignItems: 'center', gap: '6px' }}>
             How to Unblock Notifications in Chrome (Android & Desktop)
           </h5>
-          <ol style={{ margin: 0, paddingLeft: '1.2rem', fontSize: '0.82rem', color: '#aaaab8', lineHeight: '1.5' }}>
+          <ol style={{ margin: 0, paddingLeft: '1.2rem', fontSize: '0.82rem', color: 'var(--text-secondary)', lineHeight: '1.5' }}>
             <li>Tap the <strong>Lock / Tune icon</strong> beside the URL in your Chrome address bar.</li>
             <li>Select <strong>Permissions</strong> or <strong>Site Settings</strong>.</li>
             <li>Locate <strong>Notifications</strong> and tap <strong>Allow</strong>.</li>
@@ -334,7 +334,7 @@ export default function NotificationPreferences() {
 
       {/* Category Toggles */}
       <div className="notif-categories-card">
-        <h4 style={{ margin: '0 0 12px', fontSize: '0.9rem', color: '#e2e8f0' }}>Notification Categories</h4>
+        <h4 style={{ margin: '0 0 12px', fontSize: '0.9rem', color: 'var(--text-primary)' }}>Notification Categories</h4>
         <div className="notif-toggle-list">
           <label className="notif-toggle-item">
             <div className="notif-toggle-info">

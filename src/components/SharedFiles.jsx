@@ -570,8 +570,8 @@ export default function SharedFiles({ teamId, isLeader }) {
               ) : previewFile.category === 'audio' ? (
                 <div className="wa-preview-audio-card">
                   <span style={{ fontSize: '0.85rem', fontWeight: 700, letterSpacing: '1px', color: 'var(--accent)', display: 'block', marginBottom: '0.5rem' }}>AUDIO</span>
-                  <h4 style={{ color: '#fff', marginBottom: '0.5rem', fontSize: '1.05rem' }}>{previewFile.file_name}</h4>
-                  <p style={{ color: '#94a3b8', fontSize: '0.8rem', marginBottom: '1.25rem' }}>Audio playback preview</p>
+                  <h4 style={{ color: 'var(--text-primary)', marginBottom: '0.5rem', fontSize: '1.05rem' }}>{previewFile.file_name}</h4>
+                  <p style={{ color: 'var(--text-muted)', fontSize: '0.8rem', marginBottom: '1.25rem' }}>Audio playback preview</p>
                   <audio src={previewFile.resolvedUrl} controls autoPlay style={{ width: '100%' }} />
                 </div>
               ) : previewFile.textContent !== null ? (

@@ -318,7 +318,7 @@ export default function WorkAttendance({ teamId, teamName, isLeader, members = [
               {sessions.length}
             </span>
           </div>
-          <p style={{ margin: '8px 0 0', fontSize: '0.82rem', color: '#94a3b8' }}>
+          <p style={{ margin: '8px 0 0', fontSize: '0.82rem', color: 'var(--text-muted)' }}>
             {isLeader 
               ? 'As Team Leader, you evaluate work contributions and provide verification remarks.' 
               : 'Attendance is evaluated and verified exclusively by your team leader.'}
@@ -390,7 +390,7 @@ export default function WorkAttendance({ teamId, teamName, isLeader, members = [
                     <tr key={m.user_id} className={isCurrent ? 'current-user-row' : ''}>
                       <td>
                         <div className="table-member-cell">
-                          <div style={{ fontWeight: 600, color: '#fff' }}>
+                          <div style={{ fontWeight: 600, color: 'var(--text-primary)' }}>
                             {m.profiles?.username || m.profiles?.user_id}
                             {m.role === 'leader' && <span className="leader-pill">LEADER</span>}
                             {isCurrent && <span className="you-pill">YOU</span>}
@@ -478,8 +478,8 @@ export default function WorkAttendance({ teamId, teamName, isLeader, members = [
           <div className="pro-task-modal">
             <div className="pro-task-modal-header">
               <div>
-                <h3 style={{ margin: 0, fontSize: '1.1rem', color: '#fff' }}>Create Work Attendance Session</h3>
-                <p style={{ margin: '3px 0 0', fontSize: '0.8rem', color: '#8888aa' }}>Set up a new tracking milestone, standup, or sprint day.</p>
+                <h3 style={{ margin: 0, fontSize: '1.1rem', color: 'var(--text-primary)' }}>Create Work Attendance Session</h3>
+                <p style={{ margin: '3px 0 0', fontSize: '0.8rem', color: 'var(--text-muted)' }}>Set up a new tracking milestone, standup, or sprint day.</p>
               </div>
               <button onClick={() => setShowCreateSessionModal(false)} className="pro-settings-close-btn">✕</button>
             </div>
@@ -527,8 +527,8 @@ export default function WorkAttendance({ teamId, teamName, isLeader, members = [
           <div className="pro-task-modal" style={{ maxWidth: '680px' }}>
             <div className="pro-task-modal-header">
               <div>
-                <h3 style={{ margin: 0, fontSize: '1.1rem', color: '#fff' }}>Attendance Audit History</h3>
-                <p style={{ margin: '3px 0 0', fontSize: '0.8rem', color: '#8888aa' }}>
+                <h3 style={{ margin: 0, fontSize: '1.1rem', color: 'var(--text-primary)' }}>Attendance Audit History</h3>
+                <p style={{ margin: '3px 0 0', fontSize: '0.8rem', color: 'var(--text-muted)' }}>
                   Immutable log of all modifications and status adjustments made by leaders.
                 </p>
               </div>
@@ -545,10 +545,10 @@ export default function WorkAttendance({ teamId, teamName, isLeader, members = [
                   {auditLogs.map((log) => (
                     <div key={log.id} className="audit-log-item">
                       <div className="audit-log-top">
-                        <span style={{ fontWeight: 600, color: '#e2e8f0' }}>
+                        <span style={{ fontWeight: 600, color: 'var(--text-primary)' }}>
                           Changed by: {log.changed_by_profile?.username || log.changed_by_profile?.user_id || 'Team Leader'}
                         </span>
-                        <span style={{ fontSize: '0.74rem', color: '#8888aa' }}>
+                        <span style={{ fontSize: '0.74rem', color: 'var(--text-muted)' }}>
                           {new Date(log.created_at).toLocaleString()}
                         </span>
                       </div>

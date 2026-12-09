@@ -189,10 +189,10 @@ export default function AnnouncementAcknowledgement({ announcement, isLeader, te
           <div className="pro-ack-modal">
             <div className="pro-ack-modal-header">
               <div>
-                <h3 style={{ margin: 0, fontSize: '1.1rem', color: '#fff' }}>
+                <h3 style={{ margin: 0, fontSize: '1.1rem', color: 'var(--text-primary)' }}>
                   Announcement Acknowledgement Audit
                 </h3>
-                <p style={{ margin: '3px 0 0', fontSize: '0.8rem', color: '#8888aa' }}>
+                <p style={{ margin: '3px 0 0', fontSize: '0.8rem', color: 'var(--text-muted)' }}>
                   Real-time status of members who have verified reading this update.
                 </p>
               </div>
@@ -204,8 +204,8 @@ export default function AnnouncementAcknowledgement({ announcement, isLeader, te
             {/* Progress bar */}
             <div className="ack-progress-box">
               <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.82rem', marginBottom: '6px' }}>
-                <span style={{ color: '#bbb' }}>Total Team Compliance:</span>
-                <span style={{ color: ackPercentage >= 80 ? '#34d399' : '#fbbf24', fontWeight: 700 }}>
+                <span style={{ color: 'var(--text-secondary)' }}>Total Team Compliance:</span>
+                <span style={{ color: ackPercentage >= 80 ? 'var(--success)' : 'var(--warning)', fontWeight: 700 }}>
                   {ackCount} of {activeMembersCount} Members ({ackPercentage}%)
                 </span>
               </div>
@@ -222,7 +222,7 @@ export default function AnnouncementAcknowledgement({ announcement, isLeader, te
 
             {/* Member Sign-off Breakdown */}
             <div className="ack-members-list">
-              <h5 style={{ margin: '0 0 8px', fontSize: '0.82rem', color: '#9090b8', textTransform: 'uppercase' }}>
+              <h5 style={{ margin: '0 0 8px', fontSize: '0.82rem', color: 'var(--text-muted)', textTransform: 'uppercase' }}>
                 Member Sign-Off List
               </h5>
               {allMembers.map((m) => {
@@ -234,7 +234,7 @@ export default function AnnouncementAcknowledgement({ announcement, isLeader, te
                   <div key={m.user_id} className={`ack-member-row ${isAcked ? 'acked' : 'pending'}`}>
                     <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
                       <div>
-                        <div style={{ fontWeight: 600, fontSize: '0.85rem', color: '#eee' }}>
+                        <div style={{ fontWeight: 600, fontSize: '0.85rem', color: 'var(--text-primary)' }}>
                           {displayName} {m.role === 'leader' && <span className="leader-pill">LEADER</span>}
                         </div>
                         {m.member_role && (

@@ -6,30 +6,34 @@ import { validateDisplayName } from './CompulsoryNameModal';
 import { SettingsIcon, ChatIcon, UsersIcon, BellIcon } from './icons/Icons';
 
 const COLOR_OPTIONS = [
-  { name: 'Indigo', swatch: '#6C63FF', label: 'Indigo' },
+  { name: 'AppleBlue', swatch: '#0071e3', label: 'Apple Blue' },
+  { name: 'Indigo', swatch: '#6366f1', label: 'Indigo' },
   { name: 'Emerald', swatch: '#10b981', label: 'Emerald' },
   { name: 'Sky', swatch: '#0ea5e9', label: 'Sky Blue' },
   { name: 'Amber', swatch: '#f59e0b', label: 'Amber' },
   { name: 'Rose', swatch: '#f43f5e', label: 'Rose Pink' },
-  { name: 'Violet', swatch: '#8b5cf6', label: 'Violet' },
-  { name: 'Slate', swatch: '#94a3b8', label: 'Slate' },
+  { name: 'Slate', swatch: '#6e6e73', label: 'Graphite' },
 ];
 
 const BG_OPTIONS = [
-  { name: 'Dark', swatch: '#07070f', label: 'Deep Cosmos', desc: 'Dark with purple ambient' },
+  { name: 'Light', swatch: '#f5f5f7', label: 'Apple Modern', desc: 'Clean white & soft neutral surface' },
+  { name: 'Charcoal', swatch: '#111111', label: 'Studio Noir', desc: 'Pure minimalist dark' },
   { name: 'Navy', swatch: '#0a1225', label: 'Midnight Ocean', desc: 'Deep navy blue' },
   { name: 'Forest', swatch: '#081208', label: 'Obsidian Forest', desc: 'Subtle dark emerald' },
   { name: 'Wine', swatch: '#150a10', label: 'Royal Crimson', desc: 'Deep wine velvet' },
   { name: 'Midnight', swatch: '#08081e', label: 'Starlight Indigo', desc: 'Dark sapphire tone' },
-  { name: 'Charcoal', swatch: '#111111', label: 'Studio Noir', desc: 'Pure minimalist dark' },
   { name: 'Coffee', swatch: '#140e08', label: 'Roasted Espresso', desc: 'Warm roasted dark' },
 ];
 
 export default function PersonalSettings({ onClose }) {
   const { profile, updateProfile, applyTheme, applyBackground, user } = useAuth();
   const [activeTab, setActiveTab] = useState('appearance'); // 'appearance' | 'profile' | 'profile_info' | 'notifications'
-  const [selectedColor, setSelectedColor] = useState(profile?.theme_color || 'Indigo');
-  const [selectedBg, setSelectedBg] = useState(profile?.bg_color || 'Dark');
+  const [selectedColor, setSelectedColor] = useState(
+    !profile?.theme_color || profile.theme_color === 'Black' ? 'AppleBlue' : profile.theme_color
+  );
+  const [selectedBg, setSelectedBg] = useState(
+    !profile?.bg_color || profile.bg_color === 'Dark' ? 'Light' : profile.bg_color
+  );
   const [quote, setQuote] = useState(profile?.personal_quote || '');
   const [editableName, setEditableName] = useState(profile?.username || '');
   const [savingName, setSavingName] = useState(false);
@@ -288,14 +292,14 @@ export default function PersonalSettings({ onClose }) {
                 {nameSaved && <div className="alert alert-success mb-2">Display name updated successfully!</div>}
 
                 <form onSubmit={handleUpdateName} style={{ marginBottom: '1.5rem' }}>
-                  <label style={{ display: 'block', fontSize: '0.85rem', fontWeight: 600, color: '#cbd5e1', marginBottom: '0.4rem' }}>
+                  <label style={{ display: 'block', fontSize: '0.85rem', fontWeight: 500, color: 'var(--text-secondary)', marginBottom: '0.4rem' }}>
                     Full Name / Display Name:
                   </label>
                   <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
                     <input
                       type="text"
                       className="form-input"
-                      style={{ flex: '1 1 240px', background: 'rgba(15, 17, 30, 0.8)' }}
+                      style={{ flex: '1 1 240px', background: 'var(--bg-input)' }}
                       placeholder="e.g. Asutosh Mishra"
                       value={editableName}
                       onChange={(e) => setEditableName(e.target.value)}
@@ -327,7 +331,7 @@ export default function PersonalSettings({ onClose }) {
                   </div>
                   <div className="pro-account-field">
                     <label>Active Display Name:</label>
-                    <div className="pro-account-val" style={{ color: '#a5b4fc', fontWeight: 600 }}>{profile?.username || 'Not Set'}</div>
+                    <div className="pro-account-val" style={{ color: 'var(--accent)', fontWeight: 600 }}>{profile?.username || 'Not Set'}</div>
                   </div>
                   <div className="pro-account-field">
                     <label>Cloud Storage Bucket:</label>

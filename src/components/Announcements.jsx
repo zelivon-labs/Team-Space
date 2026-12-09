@@ -618,8 +618,8 @@ export default function Announcements({ teamId, teamName, isLeader, members = []
               fontSize: '0.74rem',
               borderRadius: '16px',
               fontWeight: 600,
-              background: 'rgba(255, 255, 255, 0.08)',
-              border: '1px solid var(--border-color)'
+              background: 'var(--bg-secondary)',
+              border: '1px solid var(--border)'
             }}
             title="Send an immediate test alert to this phone/browser"
           >
@@ -639,10 +639,10 @@ export default function Announcements({ teamId, teamName, isLeader, members = []
       {/* Mobile Notification Status Banner for Android Browser */}
       {permissionState !== 'granted' && !isNativeApp && (
         <div style={{
-          background: 'linear-gradient(135deg, rgba(108, 99, 255, 0.15) 0%, rgba(79, 70, 229, 0.08) 100%)',
-          border: '1px solid rgba(108, 99, 255, 0.35)',
-          borderRadius: '12px',
-          padding: '12px 16px',
+          background: 'var(--bg-secondary)',
+          border: '1px solid var(--border)',
+          borderRadius: '8px',
+          padding: '14px 16px',
           marginBottom: '1.25rem',
           display: 'flex',
           alignItems: 'center',
@@ -652,10 +652,10 @@ export default function Announcements({ teamId, teamName, isLeader, members = []
         }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', flex: 1, minWidth: '240px' }}>
             <div>
-              <div style={{ fontWeight: 700, fontSize: '0.88rem', color: '#fff' }}>
+              <div style={{ fontWeight: 600, fontSize: '0.9rem', color: 'var(--text-primary)' }}>
                 Enable Instant Mobile Chrome Alerts
               </div>
-              <div style={{ fontSize: '0.76rem', color: 'var(--text-secondary)' }}>
+              <div style={{ fontSize: '0.78rem', color: 'var(--text-muted)' }}>
                 Get real-time push notifications on Android phone like WhatsApp when announcements are posted.
               </div>
             </div>
@@ -664,13 +664,6 @@ export default function Announcements({ teamId, teamName, isLeader, members = []
             type="button"
             onClick={handleTestNotification}
             className="btn btn-primary btn-small"
-            style={{
-              padding: '6px 14px',
-              fontSize: '0.78rem',
-              borderRadius: '20px',
-              fontWeight: 700,
-              boxShadow: '0 2px 10px rgba(108, 99, 255, 0.4)'
-            }}
           >
             Enable on Android
           </button>
@@ -680,21 +673,21 @@ export default function Announcements({ teamId, teamName, isLeader, members = []
       {/* On-Screen Diagnostic & Test Result */}
       {diagnosticResult && (
         <div style={{
-          background: diagnosticResult.success ? 'rgba(74, 222, 128, 0.12)' : 'rgba(248, 113, 113, 0.12)',
-          border: `1px solid ${diagnosticResult.success ? '#4ade80' : '#f87171'}`,
-          borderRadius: '12px',
+          background: diagnosticResult.success ? 'var(--success-bg)' : 'var(--danger-bg)',
+          border: `1px solid ${diagnosticResult.success ? 'var(--success)' : 'var(--danger)'}`,
+          borderRadius: '8px',
           padding: '12px 16px',
           marginBottom: '1.25rem',
           fontSize: '0.82rem',
-          color: '#eee'
+          color: 'var(--text-primary)'
         }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '6px' }}>
-            <strong style={{ color: diagnosticResult.success ? '#4ade80' : '#f87171', fontSize: '0.9rem' }}>
+            <strong style={{ color: diagnosticResult.success ? 'var(--success)' : 'var(--danger)', fontSize: '0.9rem' }}>
               {diagnosticResult.title}
             </strong>
             <button
               onClick={() => setDiagnosticResult(null)}
-              style={{ background: 'none', border: 'none', color: '#aaa', cursor: 'pointer', fontSize: '1rem', padding: '0 4px' }}
+              style={{ background: 'none', border: 'none', color: 'var(--text-muted)', cursor: 'pointer', fontSize: '1rem', padding: '0 4px' }}
               title="Close"
             >
               ✕
@@ -787,26 +780,26 @@ export default function Announcements({ teamId, teamName, isLeader, members = []
 
           {/* Acknowledgement and Priority Flags */}
           <div style={{ display: 'flex', alignItems: 'center', gap: '12px', flexWrap: 'wrap', margin: '4px 0' }}>
-            <label style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', fontSize: '0.78rem', color: '#e2e8f0', cursor: 'pointer', userSelect: 'none' }}>
+            <label style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', fontSize: '0.82rem', color: 'var(--text-primary)', cursor: 'pointer', userSelect: 'none' }}>
               <input
                 type="checkbox"
                 checked={isImportant}
                 onChange={(e) => setIsImportant(e.target.checked)}
-                style={{ accentColor: '#f59e0b', width: '15px', height: '15px', cursor: 'pointer' }}
+                style={{ accentColor: 'var(--warning)', width: '15px', height: '15px', cursor: 'pointer' }}
               />
-              <span style={{ fontWeight: 600, color: isImportant ? '#fbbf24' : '#cbd5e1' }}>
+              <span style={{ fontWeight: 500, color: isImportant ? 'var(--warning)' : 'var(--text-secondary)' }}>
                 Important
               </span>
             </label>
 
-            <label style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', fontSize: '0.78rem', color: '#e2e8f0', cursor: 'pointer', userSelect: 'none' }}>
+            <label style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', fontSize: '0.82rem', color: 'var(--text-primary)', cursor: 'pointer', userSelect: 'none' }}>
               <input
                 type="checkbox"
                 checked={requiresAck}
                 onChange={(e) => setRequiresAck(e.target.checked)}
-                style={{ accentColor: '#6C63FF', width: '15px', height: '15px', cursor: 'pointer' }}
+                style={{ accentColor: 'var(--accent)', width: '15px', height: '15px', cursor: 'pointer' }}
               />
-              <span style={{ fontWeight: 600, color: requiresAck ? '#a78bfa' : '#cbd5e1' }}>
+              <span style={{ fontWeight: 500, color: requiresAck ? 'var(--accent)' : 'var(--text-secondary)' }}>
                 Require Member Sign-off
               </span>
             </label>
