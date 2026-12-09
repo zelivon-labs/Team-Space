@@ -5,10 +5,10 @@ import NetworkStatus from './NetworkStatus';
 import CompulsoryNameModal from './CompulsoryNameModal';
 import { syncPushSubscriptionWithDatabase } from '../lib/pushService';
 import { getSafeExternalUrl } from '../lib/urlUtils';
-import { SparklesIcon, ShieldIcon } from './icons/Icons';
+import { SparklesIcon, ShieldIcon, SunIcon, MoonIcon } from './icons/Icons';
 
 export const Layout = ({ children }) => {
-  const { user, profile, signOut } = useAuth();
+  const { user, profile, signOut, colorMode, toggleColorMode } = useAuth();
 
   // Automatically keep mobile push token synced in background whenever user is authenticated
   useEffect(() => {
@@ -37,6 +37,16 @@ export const Layout = ({ children }) => {
           <span>TeamSpace</span>
         </Link>
         <div className="navbar-links">
+          <button
+            type="button"
+            onClick={toggleColorMode}
+            className="theme-toggle-btn"
+            title={colorMode === 'dark' ? 'Switch to Light Mode (Apple Modern)' : 'Switch to Dark Mode'}
+            aria-label={colorMode === 'dark' ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
+          >
+            {colorMode === 'dark' ? <SunIcon size={14} /> : <MoonIcon size={14} />}
+            <span>{colorMode === 'dark' ? 'Light' : 'Dark'}</span>
+          </button>
           {user ? (
             <div className="navbar-user">
               <div className="navbar-user-id" title={profile?.user_id ? `User ID: ${profile.user_id}` : undefined}>

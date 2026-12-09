@@ -36,6 +36,8 @@ const BG_THEMES = {
   Coffee:    { isDark: true, primary: '#110b07', secondary: '#1b120c', card: '#261911', cardHover: '#322117', input: '#140d08', border: 'rgba(217, 119, 6, 0.15)' },
 };
 
+const COLOR_MODE_STORAGE_KEY = 'teamspace_color_mode';
+
 const AuthContext = createContext({});
 
 export const AuthProvider = ({ children }) => {
@@ -43,6 +45,13 @@ export const AuthProvider = ({ children }) => {
   const [profile, setProfile] = useState(null);
   const [session, setSession] = useState(null);
   const [loading, setLoading] = useState(true);
+  const [colorMode, setColorMode] = useState(() => {
+    try {
+      return localStorage.getItem(COLOR_MODE_STORAGE_KEY) === 'dark' ? 'dark' : 'light';
+    } catch {
+      return 'light';
+    }
+  });
 
   const applyTheme = (colorName) => {
     const theme = THEME_COLORS[colorName] || THEME_COLORS.AppleBlue;
@@ -53,15 +62,36 @@ export const AuthProvider = ({ children }) => {
     document.documentElement.style.setProperty('--accent-border', theme.border || 'rgba(0, 113, 227, 0.32)');
   };
 
-  const applyBackground = (bgName) => {
-    const bg = BG_THEMES[bgName] || BG_THEMES.Light;
-    document.documentElement.dataset.theme = bg.isDark ? 'dark' : 'light';
-    document.documentElement.style.setProperty('--bg-primary', bg.primary);
-    document.documentElement.style.setProperty('--bg-secondary', bg.secondary);
-    document.documentElement.style.setProperty('--bg-card', bg.card);
-    document.documentElement.style.setProperty('--bg-card-hover', bg.cardHover);
-    document.documentElement.style.setProperty('--bg-input', bg.input);
-    document.documentElement.style.setProperty('--border', bg.border);
+  const applyBackground = (bgName, forcedMode = null) => {
+    const activeMode = forcedMode || colorMode;
+    let resolvedBg = BG_THEMES[bgName];
+    if (activeMode === 'light') {
+      resolvedBg = BG_THEMES.Light;
+    } else if (!resolvedBg || !resolvedBg.isDark) {
+      resolvedBg = BG_THEMES.Charcoal;
+    }
+
+    document.documentElement.dataset.theme = resolvedBg.isDark ? 'dark' : 'light';
+    document.documentElement.style.setProperty('--bg-primary', resolvedBg.primary);
+    document.documentElement.style.setProperty('--bg-secondary', resolvedBg.secondary);
+    document.documentElement.style.setProperty('--bg-card', resolvedBg.card);
+    document.documentElement.style.setProperty('--bg-card-hover', resolvedBg.cardHover);
+    document.documentElement.style.setProperty('--bg-input', resolvedBg.input);
+    document.documentElement.style.setProperty('--border', resolvedBg.border);
+  };
+
+  const switchColorMode = (nextMode, preferredBg = null) => {
+    const resolvedMode = nextMode === 'dark' ? 'dark' : 'light';
+    setColorMode(resolvedMode);
+    try {
+      localStorage.setItem(COLOR_MODE_STORAGE_KEY, resolvedMode);
+    } catch {}
+    const bgCandidate = preferredBg || profile?.bg_color || (resolvedMode === 'dark' ? 'Charcoal' : 'Light');
+    applyBackground(bgCandidate, resolvedMode);
+  };
+
+  const toggleColorMode = () => {
+    switchColorMode(colorMode === 'dark' ? 'light' : 'dark');
   };
 
   useEffect(() => {
@@ -82,6 +112,8 @@ export const AuthProvider = ({ children }) => {
     };
 
     fetchSession();
+    applyBackground(profile?.bg_color || 'Light', colorMode);
+    applyTheme(profile?.theme_color || 'AppleBlue');
 
     const { data: authListener } = supabase.auth.onAuthStateChange(
       async (event, currentSession) => {
@@ -92,7 +124,7 @@ export const AuthProvider = ({ children }) => {
         } else {
           setProfile(null);
           applyTheme('AppleBlue');
-          applyBackground('Light');
+          applyBackground(colorMode === 'dark' ? 'Charcoal' : 'Light', colorMode);
         }
       }
     );
@@ -115,7 +147,7 @@ export const AuthProvider = ({ children }) => {
       } else {
         setProfile(data);
         if (data?.theme_color) applyTheme(data.theme_color);
-        if (data?.bg_color) applyBackground(data.bg_color);
+        applyBackground(data?.bg_color || 'Light', colorMode);
       }
     } catch (err) {
       console.error('Error in fetchProfile:', err);
@@ -125,7 +157,7 @@ export const AuthProvider = ({ children }) => {
   const updateProfile = (newProfile) => {
     setProfile(newProfile);
     if (newProfile?.theme_color) applyTheme(newProfile.theme_color);
-    if (newProfile?.bg_color) applyBackground(newProfile.bg_color);
+    if (newProfile?.bg_color) applyBackground(newProfile.bg_color, colorMode);
   };
 
   const signOut = async () => {
@@ -135,14 +167,14 @@ export const AuthProvider = ({ children }) => {
       setProfile(null);
       setSession(null);
       applyTheme('AppleBlue');
-      applyBackground('Light');
+      applyBackground(colorMode === 'dark' ? 'Charcoal' : 'Light', colorMode);
     } catch (error) {
       console.error('Error signing out:', error);
     }
   };
 
   return (
-    <AuthContext.Provider value={{ user, profile, session, loading, signOut, updateProfile, applyTheme, applyBackground, THEME_COLORS, BG_THEMES }}>
+    <AuthContext.Provider value={{ user, profile, session, loading, colorMode, toggleColorMode, switchColorMode, signOut, updateProfile, applyTheme, applyBackground, THEME_COLORS, BG_THEMES }}>
       {children}
     </AuthContext.Provider>
   );

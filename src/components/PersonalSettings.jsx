@@ -7,17 +7,18 @@ import { SettingsIcon, ChatIcon, UsersIcon, BellIcon } from './icons/Icons';
 
 const COLOR_OPTIONS = [
   { name: 'AppleBlue', swatch: '#0071e3', label: 'Apple Blue' },
-  { name: 'Indigo', swatch: '#6366f1', label: 'Indigo' },
   { name: 'Emerald', swatch: '#10b981', label: 'Emerald' },
   { name: 'Sky', swatch: '#0ea5e9', label: 'Sky Blue' },
   { name: 'Amber', swatch: '#f59e0b', label: 'Amber' },
   { name: 'Rose', swatch: '#f43f5e', label: 'Rose Pink' },
-  { name: 'Slate', swatch: '#6e6e73', label: 'Graphite' },
+  { name: 'Violet', swatch: '#8b5cf6', label: 'Violet' },
+  { name: 'Indigo', swatch: '#6366f1', label: 'Indigo' },
+  { name: 'Slate', swatch: '#6e6e73', label: 'Slate' },
 ];
 
 const BG_OPTIONS = [
-  { name: 'Light', swatch: '#f5f5f7', label: 'Apple Modern', desc: 'Clean white & soft neutral surface' },
-  { name: 'Charcoal', swatch: '#111111', label: 'Studio Noir', desc: 'Pure minimalist dark' },
+  { name: 'Light', swatch: '#f5f5f7', label: 'Apple Modern (Light)', desc: 'Clean white & soft neutral surface' },
+  { name: 'Charcoal', swatch: '#111111', label: 'Studio Noir (Dark)', desc: 'Pure minimalist dark' },
   { name: 'Navy', swatch: '#0a1225', label: 'Midnight Ocean', desc: 'Deep navy blue' },
   { name: 'Forest', swatch: '#081208', label: 'Obsidian Forest', desc: 'Subtle dark emerald' },
   { name: 'Wine', swatch: '#150a10', label: 'Royal Crimson', desc: 'Deep wine velvet' },
@@ -26,13 +27,15 @@ const BG_OPTIONS = [
 ];
 
 export default function PersonalSettings({ onClose }) {
-  const { profile, updateProfile, applyTheme, applyBackground, user } = useAuth();
+  const { profile, updateProfile, applyTheme, applyBackground, colorMode, switchColorMode, user } = useAuth();
   const [activeTab, setActiveTab] = useState('appearance'); // 'appearance' | 'profile' | 'profile_info' | 'notifications'
   const [selectedColor, setSelectedColor] = useState(
     !profile?.theme_color || profile.theme_color === 'Black' ? 'AppleBlue' : profile.theme_color
   );
   const [selectedBg, setSelectedBg] = useState(
-    !profile?.bg_color || profile.bg_color === 'Dark' ? 'Light' : profile.bg_color
+    colorMode === 'light'
+      ? 'Light'
+      : (!profile?.bg_color || profile.bg_color === 'Dark' || profile.bg_color === 'Light' ? 'Charcoal' : profile.bg_color)
   );
   const [quote, setQuote] = useState(profile?.personal_quote || '');
   const [editableName, setEditableName] = useState(profile?.username || '');
@@ -91,7 +94,7 @@ export default function PersonalSettings({ onClose }) {
 
   const handleBgClick = (bgName) => {
     setSelectedBg(bgName);
-    applyBackground(bgName);
+    switchColorMode(bgName === 'Light' ? 'light' : 'dark', bgName);
     setSaved(false);
   };
 
@@ -208,8 +211,8 @@ export default function PersonalSettings({ onClose }) {
               <div className="pro-settings-block">
                 <div className="pro-block-header">
                   <div>
-                    <h4>Atmospheric Background Theme</h4>
-                    <p>Curated ergonomic dark palettes engineered for long collaborative sessions.</p>
+                    <h4>Background &amp; Light / Dark Mode</h4>
+                    <p>Switch between Apple Modern Light and curated dark studio palettes.</p>
                   </div>
                   <span className="pro-selected-pill">{selectedBg}</span>
                 </div>
