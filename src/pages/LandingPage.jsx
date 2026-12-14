@@ -37,7 +37,7 @@ export default function LandingPage() {
             </>
           )}
           <a
-            href="https://github.com/AsutoshMishra-Engineer/Team-Space/releases/latest"
+            href="https://github.com/zelivon-labs/Team-Space/releases/latest"
             target="_blank"
             rel="noopener noreferrer"
             className="btn btn-secondary btn-hero"

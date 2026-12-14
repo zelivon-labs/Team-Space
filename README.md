@@ -6,17 +6,19 @@
 
 ### *Zero-Trust Collaborative Platform for Engineering Teams, Agile Workgroups & Student Cohorts*
 
+> An official product and division of **[Zelivon Labs](https://github.com/zelivon-labs)**, founded and operated by Asutosh Mishra.
+
 [![Production Status](https://img.shields.io/badge/Production-Live%20on%20Cloudflare-success?style=for-the-badge&logo=cloudflare&logoColor=white)](https://teamspace204.working-ai.workers.dev)
 [![Security](https://img.shields.io/badge/Security-Zero--Trust%20Edge%20%26%20RLS-7c3aed?style=for-the-badge&logo=shield&logoColor=white)](#-security--zero-trust-architecture)
-[![Android App](https://img.shields.io/badge/Android%20App-Download%20APK-3DDC84?style=for-the-badge&logo=android&logoColor=white)](https://github.com/AsutoshMishra-Engineer/Team-Space/releases/latest)
-[![GitHub Releases](https://img.shields.io/badge/Releases-Latest%20Build-blue?style=for-the-badge&logo=github&logoColor=white)](https://github.com/AsutoshMishra-Engineer/Team-Space/releases)
+[![Android App](https://img.shields.io/badge/Android%20App-Download%20APK-3DDC84?style=for-the-badge&logo=android&logoColor=white)](https://github.com/zelivon-labs/Team-Space/releases/latest)
+[![GitHub Releases](https://img.shields.io/badge/Releases-Latest%20Build-blue?style=for-the-badge&logo=github&logoColor=white)](https://github.com/zelivon-labs/Team-Space/releases)
 [![React](https://img.shields.io/badge/React-18.3-61DAFB?style=for-the-badge&logo=react&logoColor=black)](https://react.dev/)
 [![Vite](https://img.shields.io/badge/Vite-6.4-646CFF?style=for-the-badge&logo=vite&logoColor=white)](https://vitejs.dev/)
 [![Supabase](https://img.shields.io/badge/Supabase-PostgreSQL%20%26%20RLS-3ECF8E?style=for-the-badge&logo=supabase&logoColor=white)](https://supabase.com/)
 [![Cloudflare Workers](https://img.shields.io/badge/Cloudflare-Workers%20Edge%20API-F38020?style=for-the-badge&logo=cloudflare&logoColor=white)](https://workers.cloudflare.com/)
 [![Grok AI](https://img.shields.io/badge/Grok%20AI-LPU%20Intelligence%20Engine-FF6F00?style=for-the-badge&logo=fastapi&logoColor=white)](https://groq.com/)
 
-**[🌐 Live Production Website](https://teamspace204.working-ai.workers.dev)** • **[📱 Download Android App (.apk)](https://github.com/AsutoshMishra-Engineer/Team-Space/releases/latest)** • **[📦 All Releases](https://github.com/AsutoshMishra-Engineer/Team-Space/releases)**
+**[🌐 Live Production Website](https://teamspace204.working-ai.workers.dev)** • **[📱 Download Android App (.apk)](https://github.com/zelivon-labs/Team-Space/releases/latest)** • **[📦 All Releases](https://github.com/zelivon-labs/Team-Space/releases)**
 
 </div>
 
@@ -35,9 +37,9 @@ Deployed globally on the **Cloudflare Workers Edge Network**, backed by **Supaba
 | Platform | Access Link | Description |
 | :--- | :--- | :--- |
 | **Production Web App** | [teamspace204.working-ai.workers.dev](https://teamspace204.working-ai.workers.dev) | Globally accelerated PWA on Cloudflare Workers with CSP & HSTS headers |
-| **Android APK (Latest)** | [Download Latest APK](https://github.com/AsutoshMishra-Engineer/Team-Space/releases/latest) | Hardened Kotlin WebView + FCM push notifications & native file picker |
-| **GitHub Releases** | [Releases & Changelogs](https://github.com/AsutoshMishra-Engineer/Team-Space/releases) | Full build history, release assets, and version summaries |
-| **GitHub Source Code** | [GitHub Repository](https://github.com/AsutoshMishra-Engineer/Team-Space) | Complete source code for React SPA, Cloudflare Worker, SQL & Android |
+| **Android APK (Latest)** | [Download Latest APK](https://github.com/zelivon-labs/Team-Space/releases/latest) | Hardened Kotlin WebView + FCM push notifications & native file picker |
+| **GitHub Releases** | [Releases & Changelogs](https://github.com/zelivon-labs/Team-Space/releases) | Full build history, release assets, and version summaries |
+| **GitHub Source Code** | [GitHub Repository](https://github.com/zelivon-labs/Team-Space) | Complete source code for React SPA, Cloudflare Worker, SQL & Android |
 
 ---
 
@@ -199,7 +201,7 @@ TeamSpace is designed around defense-in-depth across every tier:
 
 ### 1. Clone & Install
 ```bash
-git clone https://github.com/AsutoshMishra-Engineer/Team-Space.git
+git clone https://github.com/zelivon-labs/Team-Space.git
 cd Team-Space
 npm install
 ```
@@ -233,4 +235,8 @@ npm run deploy   # Build + Deploy to Cloudflare Workers
 
 ## 📄 License & Attribution
 
-Developed and maintained by **[Asutosh Mishra](https://github.com/AsutoshMishra-Engineer)**. All rights reserved.
+A **[Zelivon Labs](https://github.com/zelivon-labs)** product — organized and maintained by **Zelivon Labs** (founded and operated by Asutosh Mishra).
+
+* **Support & Security Contact:** `zelivonlabs@gmail.com`
+
+All rights reserved.
