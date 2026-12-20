@@ -41,7 +41,7 @@ export const Layout = ({ children }) => {
             type="button"
             onClick={toggleColorMode}
             className="theme-toggle-btn"
-            title={colorMode === 'dark' ? 'Switch to Light Mode (Apple Modern)' : 'Switch to Dark Mode'}
+            title={colorMode === 'dark' ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
             aria-label={colorMode === 'dark' ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
           >
             {colorMode === 'dark' ? <SunIcon size={14} /> : <MoonIcon size={14} />}

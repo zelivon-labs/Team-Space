@@ -6,18 +6,18 @@ import { validateDisplayName } from './CompulsoryNameModal';
 import { SettingsIcon, ChatIcon, UsersIcon, BellIcon } from './icons/Icons';
 
 const COLOR_OPTIONS = [
-  { name: 'AppleBlue', swatch: '#0071e3', label: 'Apple Blue' },
+  { name: 'OceanBlue', swatch: '#2e7cf6', label: 'Ocean Blue' },
   { name: 'Emerald', swatch: '#10b981', label: 'Emerald' },
   { name: 'Sky', swatch: '#0ea5e9', label: 'Sky Blue' },
   { name: 'Amber', swatch: '#f59e0b', label: 'Amber' },
   { name: 'Rose', swatch: '#f43f5e', label: 'Rose Pink' },
   { name: 'Violet', swatch: '#8b5cf6', label: 'Violet' },
   { name: 'Indigo', swatch: '#6366f1', label: 'Indigo' },
-  { name: 'Slate', swatch: '#6e6e73', label: 'Slate' },
+  { name: 'Slate', swatch: '#64748b', label: 'Slate' },
 ];
 
 const BG_OPTIONS = [
-  { name: 'Light', swatch: '#f5f5f7', label: 'Apple Modern (Light)', desc: 'Clean white & soft neutral surface' },
+  { name: 'Light', swatch: '#f7f9fc', label: 'Studio Light', desc: 'Clean white & soft cool surface' },
   { name: 'Charcoal', swatch: '#111111', label: 'Studio Noir (Dark)', desc: 'Pure minimalist dark' },
   { name: 'Navy', swatch: '#0a1225', label: 'Midnight Ocean', desc: 'Deep navy blue' },
   { name: 'Forest', swatch: '#081208', label: 'Obsidian Forest', desc: 'Subtle dark emerald' },
@@ -30,7 +30,7 @@ export default function PersonalSettings({ onClose }) {
   const { profile, updateProfile, applyTheme, applyBackground, colorMode, switchColorMode, user } = useAuth();
   const [activeTab, setActiveTab] = useState('appearance'); // 'appearance' | 'profile' | 'profile_info' | 'notifications'
   const [selectedColor, setSelectedColor] = useState(
-    !profile?.theme_color || profile.theme_color === 'Black' ? 'AppleBlue' : profile.theme_color
+    !COLOR_OPTIONS.some((c) => c.name === profile?.theme_color) ? 'OceanBlue' : profile.theme_color
   );
   const [selectedBg, setSelectedBg] = useState(
     colorMode === 'light'
@@ -212,7 +212,7 @@ export default function PersonalSettings({ onClose }) {
                 <div className="pro-block-header">
                   <div>
                     <h4>Background &amp; Light / Dark Mode</h4>
-                    <p>Switch between Apple Modern Light and curated dark studio palettes.</p>
+                    <p>Switch between clean Studio Light and curated dark palettes.</p>
                   </div>
                   <span className="pro-selected-pill">{selectedBg}</span>
                 </div>

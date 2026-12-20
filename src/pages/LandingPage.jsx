@@ -1,15 +1,36 @@
-import React, { useEffect } from 'react';
-import { useNavigate, Link } from 'react-router-dom';
+import React from 'react';
+import { Link } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
-import { ShieldIcon, ChatIcon, FolderIcon, SparklesIcon, TasksIcon, SettingsIcon } from '../components/icons/Icons';
+import { ShieldIcon, ChatIcon, FolderIcon, SparklesIcon, TasksIcon, SettingsIcon, SunIcon, MoonIcon } from '../components/icons/Icons';
 
 export default function LandingPage() {
-  const { user } = useAuth();
+  const { user, colorMode, switchColorMode } = useAuth();
 
   return (
     <div className="landing">
       {/* Hero */}
       <div className="hero-section">
+        <div className="home-theme-switch" role="group" aria-label="Theme mode switch">
+          <button
+            type="button"
+            className={`home-theme-option ${colorMode === 'light' ? 'active' : ''}`}
+            onClick={() => switchColorMode('light', 'Light')}
+            aria-pressed={colorMode === 'light'}
+          >
+            <SunIcon size={14} />
+            <span>Light Theme</span>
+          </button>
+          <button
+            type="button"
+            className={`home-theme-option ${colorMode === 'dark' ? 'active' : ''}`}
+            onClick={() => switchColorMode('dark', 'Charcoal')}
+            aria-pressed={colorMode === 'dark'}
+          >
+            <MoonIcon size={14} />
+            <span>Dark Theme</span>
+          </button>
+        </div>
+
         <div className="hero-badge">
           Enterprise Team Collaboration &amp; Agile Execution Platform
         </div>

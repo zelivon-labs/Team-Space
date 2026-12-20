@@ -2,32 +2,32 @@ import React, { createContext, useContext, useEffect, useState } from 'react';
 import { supabase } from '../lib/supabase';
 
 const THEME_COLORS = {
-  // Apple Modern default & themeable accents
-  AppleBlue: { accent: '#0071e3', accentLight: 'rgba(0, 113, 227, 0.09)', accentHover: '#0066cc', glow: 'rgba(0, 113, 227, 0.18)', border: 'rgba(0, 113, 227, 0.32)' },
+  // Studio Light default & themeable accents
+  OceanBlue: { accent: '#2e7cf6', accentLight: 'rgba(46, 124, 246, 0.09)', accentHover: '#1d65db', glow: 'rgba(46, 124, 246, 0.18)', border: 'rgba(46, 124, 246, 0.32)' },
   Indigo:    { accent: '#6366f1', accentLight: 'rgba(99, 102, 241, 0.10)', accentHover: '#4f46e5', glow: 'rgba(99, 102, 241, 0.18)', border: 'rgba(99, 102, 241, 0.32)' },
   Emerald:   { accent: '#10b981', accentLight: 'rgba(16, 185, 129, 0.10)', accentHover: '#059669', glow: 'rgba(16, 185, 129, 0.18)', border: 'rgba(16, 185, 129, 0.32)' },
   Sky:       { accent: '#0ea5e9', accentLight: 'rgba(14, 165, 233, 0.10)', accentHover: '#0284c7', glow: 'rgba(14, 165, 233, 0.18)', border: 'rgba(14, 165, 233, 0.32)' },
   Amber:     { accent: '#f59e0b', accentLight: 'rgba(245, 158, 11, 0.10)', accentHover: '#d97706', glow: 'rgba(245, 158, 11, 0.18)', border: 'rgba(245, 158, 11, 0.32)' },
   Rose:      { accent: '#f43f5e', accentLight: 'rgba(244, 63, 94, 0.10)',  accentHover: '#e11d48', glow: 'rgba(244, 63, 94, 0.18)', border: 'rgba(244, 63, 94, 0.32)' },
   Violet:    { accent: '#8b5cf6', accentLight: 'rgba(139, 92, 246, 0.10)', accentHover: '#7c3aed', glow: 'rgba(139, 92, 246, 0.18)', border: 'rgba(139, 92, 246, 0.32)' },
-  Slate:     { accent: '#6e6e73', accentLight: 'rgba(110, 110, 115, 0.10)', accentHover: '#424245', glow: 'rgba(110, 110, 115, 0.18)', border: 'rgba(110, 110, 115, 0.32)' },
+  Slate:     { accent: '#64748b', accentLight: 'rgba(100, 116, 139, 0.10)', accentHover: '#475569', glow: 'rgba(100, 116, 139, 0.18)', border: 'rgba(100, 116, 139, 0.32)' },
 
-  // Backward compatibility with previous database profiles (Black was the old system default -> Apple Blue)
-  Black:     { accent: '#0071e3', accentLight: 'rgba(0, 113, 227, 0.09)', accentHover: '#0066cc', glow: 'rgba(0, 113, 227, 0.18)', border: 'rgba(0, 113, 227, 0.32)' },
-  White:     { accent: '#6e6e73', accentLight: 'rgba(110, 110, 115, 0.10)', accentHover: '#424245', glow: 'rgba(110, 110, 115, 0.18)', border: 'rgba(110, 110, 115, 0.32)' },
+  // Backward compatibility with previous database profiles
+  Black:     { accent: '#2e7cf6', accentLight: 'rgba(46, 124, 246, 0.09)', accentHover: '#1d65db', glow: 'rgba(46, 124, 246, 0.18)', border: 'rgba(46, 124, 246, 0.32)' },
+  White:     { accent: '#64748b', accentLight: 'rgba(100, 116, 139, 0.10)', accentHover: '#475569', glow: 'rgba(100, 116, 139, 0.18)', border: 'rgba(100, 116, 139, 0.32)' },
   Yellow:    { accent: '#f59e0b', accentLight: 'rgba(245, 158, 11, 0.10)', accentHover: '#d97706', glow: 'rgba(245, 158, 11, 0.18)', border: 'rgba(245, 158, 11, 0.32)' },
-  Blue:      { accent: '#0071e3', accentLight: 'rgba(0, 113, 227, 0.09)', accentHover: '#0066cc', glow: 'rgba(0, 113, 227, 0.18)', border: 'rgba(0, 113, 227, 0.32)' },
+  Blue:      { accent: '#2e7cf6', accentLight: 'rgba(46, 124, 246, 0.09)', accentHover: '#1d65db', glow: 'rgba(46, 124, 246, 0.18)', border: 'rgba(46, 124, 246, 0.32)' },
   Green:     { accent: '#10b981', accentLight: 'rgba(16, 185, 129, 0.10)', accentHover: '#059669', glow: 'rgba(16, 185, 129, 0.18)', border: 'rgba(16, 185, 129, 0.32)' },
   Pink:      { accent: '#f43f5e', accentLight: 'rgba(244, 63, 94, 0.10)',  accentHover: '#e11d48', glow: 'rgba(244, 63, 94, 0.18)', border: 'rgba(244, 63, 94, 0.32)' },
   Brown:     { accent: '#d97706', accentLight: 'rgba(217, 119, 6, 0.10)',  accentHover: '#b45309', glow: 'rgba(217, 119, 6, 0.18)', border: 'rgba(217, 119, 6, 0.32)' },
 };
 
-const LIGHT_APPLE_BG = { isDark: false, primary: '#ffffff', secondary: '#f5f5f7', card: '#ffffff', cardHover: '#f5f5f7', input: '#ffffff', border: '#d2d2d7' };
+const LIGHT_STUDIO_BG = { isDark: false, primary: '#ffffff', secondary: '#f7f9fc', card: '#ffffff', cardHover: '#f3f6fb', input: '#ffffff', border: '#e2e8f0' };
 
 const BG_THEMES = {
-  Light:     LIGHT_APPLE_BG,
-  // Legacy DB auto-default 'Dark' now maps to Apple Modern Light default
-  Dark:      LIGHT_APPLE_BG,
+  Light:     LIGHT_STUDIO_BG,
+  // Legacy DB auto-default 'Dark' maps to Studio Light default
+  Dark:      LIGHT_STUDIO_BG,
   Navy:      { isDark: true, primary: '#060d1a', secondary: '#0b162c', card: '#0f1f3d', cardHover: '#162b54', input: '#0a1426', border: 'rgba(56, 189, 248, 0.15)' },
   Forest:    { isDark: true, primary: '#051009', secondary: '#0a1d12', card: '#0e291a', cardHover: '#143824', input: '#08170e', border: 'rgba(34, 197, 94, 0.15)' },
   Wine:      { isDark: true, primary: '#13060c', secondary: '#1e0a13', card: '#2b0f1b', cardHover: '#381423', input: '#15070d', border: 'rgba(244, 63, 94, 0.15)' },
@@ -54,12 +54,12 @@ export const AuthProvider = ({ children }) => {
   });
 
   const applyTheme = (colorName) => {
-    const theme = THEME_COLORS[colorName] || THEME_COLORS.AppleBlue;
+    const theme = THEME_COLORS[colorName] || THEME_COLORS.OceanBlue;
     document.documentElement.style.setProperty('--accent', theme.accent);
     document.documentElement.style.setProperty('--accent-light', theme.accentLight);
     document.documentElement.style.setProperty('--accent-hover', theme.accentHover);
     document.documentElement.style.setProperty('--accent-glow', theme.glow);
-    document.documentElement.style.setProperty('--accent-border', theme.border || 'rgba(0, 113, 227, 0.32)');
+    document.documentElement.style.setProperty('--accent-border', theme.border || 'rgba(46, 124, 246, 0.32)');
   };
 
   const applyBackground = (bgName, forcedMode = null) => {
@@ -113,7 +113,7 @@ export const AuthProvider = ({ children }) => {
 
     fetchSession();
     applyBackground(profile?.bg_color || 'Light', colorMode);
-    applyTheme(profile?.theme_color || 'AppleBlue');
+    applyTheme(profile?.theme_color || 'OceanBlue');
 
     const { data: authListener } = supabase.auth.onAuthStateChange(
       async (event, currentSession) => {
@@ -123,7 +123,7 @@ export const AuthProvider = ({ children }) => {
           await fetchProfile(currentSession.user.id);
         } else {
           setProfile(null);
-          applyTheme('AppleBlue');
+          applyTheme('OceanBlue');
           applyBackground(colorMode === 'dark' ? 'Charcoal' : 'Light', colorMode);
         }
       }
@@ -166,7 +166,7 @@ export const AuthProvider = ({ children }) => {
       setUser(null);
       setProfile(null);
       setSession(null);
-      applyTheme('AppleBlue');
+      applyTheme('OceanBlue');
       applyBackground(colorMode === 'dark' ? 'Charcoal' : 'Light', colorMode);
     } catch (error) {
       console.error('Error signing out:', error);
