@@ -348,6 +348,54 @@ async function sendWebPushToEndpoint(subscription, payloadString) {
   throw error;
 }
 
+async function checkSupabaseHealth(env) {
+  const supabaseUrl = env.SUPABASE_URL;
+  const key = env.SUPABASE_ANON_KEY || env.SUPABASE_SERVICE_ROLE_KEY;
+  if (!supabaseUrl || !key) {
+    return {
+      configured: false,
+      auth: { ok: false, status: 0, latencyMs: 0 },
+      database: { ok: false, status: 0, latencyMs: 0 }
+    };
+  }
+
+  const probe = async (path) => {
+    const started = Date.now();
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 5000);
+    try {
+      const res = await fetch(`${supabaseUrl}${path}`, {
+        method: 'GET',
+        headers: {
+          'apikey': key,
+          'Authorization': `Bearer ${key}`
+        },
+        signal: controller.signal
+      });
+      return {
+        ok: res.ok,
+        status: res.status,
+        latencyMs: Date.now() - started
+      };
+    } catch {
+      return {
+        ok: false,
+        status: 0,
+        latencyMs: Date.now() - started
+      };
+    } finally {
+      clearTimeout(timer);
+    }
+  };
+
+  const [auth, database] = await Promise.all([
+    probe('/auth/v1/health'),
+    probe('/rest/v1/profiles?select=id&limit=1')
+  ]);
+
+  return { configured: true, auth, database };
+}
+
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
@@ -359,6 +407,53 @@ export default {
         return new Response(null, { status: 403 });
       }
       return new Response(null, { headers: corsHeaders });
+    }
+
+    // Public lightweight ping endpoint
+    if (url.pathname === '/ping' && (request.method === 'GET' || request.method === 'HEAD')) {
+      const headers = {
+        'Access-Control-Allow-Origin': '*',
+        'Content-Type': 'application/json',
+        'X-Content-Type-Options': 'nosniff',
+        'Cache-Control': 'no-store'
+      };
+      const body = request.method === 'HEAD' ? null : JSON.stringify({ status: 'ok', service: 'teamspace' });
+      return new Response(body, { status: 200, headers });
+    }
+
+    // Public system checkup endpoint (verifies Worker, Supabase Auth, Postgres DB, AI & Push config)
+    if ((url.pathname === '/health' || url.pathname === '/api/health') && (request.method === 'GET' || request.method === 'HEAD')) {
+      const sb = await checkSupabaseHealth(env);
+      const aiConfigured = Boolean(env.GROQ_API_KEY);
+      const pushConfigured = Boolean(env.VAPID_PUBLIC_KEY && env.VAPID_PRIVATE_KEY);
+      const healthy = Boolean(sb.configured && sb.auth.ok && sb.database.ok);
+
+      const headers = {
+        'Access-Control-Allow-Origin': '*',
+        'Content-Type': 'application/json',
+        'X-Content-Type-Options': 'nosniff',
+        'Cache-Control': 'no-store'
+      };
+
+      const payload = {
+        status: healthy ? 'operational' : 'degraded',
+        ok: healthy,
+        service: 'teamspace',
+        checkedAt: new Date().toISOString(),
+        checks: {
+          worker: { ok: true },
+          supabaseAuth: sb.auth,
+          supabaseDatabase: sb.database,
+          aiGateway: { ok: aiConfigured },
+          pushGateway: {
+            ok: pushConfigured,
+            androidFcm: Boolean(env.FIREBASE_SERVICE_ACCOUNT_JSON)
+          }
+        }
+      };
+
+      const body = request.method === 'HEAD' ? null : JSON.stringify(payload);
+      return new Response(body, { status: healthy ? 200 : 503, headers });
     }
 
     // Public VAPID public key endpoint
@@ -698,5 +793,9 @@ export default {
     // Fallback: Serve static assets (Vite SPA) with security headers
     const assetResponse = await env.ASSETS.fetch(request);
     return withSecurityHeaders(assetResponse);
+  },
+
+  async scheduled(_event, env, ctx) {
+    ctx.waitUntil(checkSupabaseHealth(env).catch(() => {}));
   }
 };
